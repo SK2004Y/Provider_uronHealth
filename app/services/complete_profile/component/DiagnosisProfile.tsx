@@ -11,7 +11,19 @@ import { store } from "@/redux/store";
 import { useCreateDiagnosisMutation } from "@/redux/features/services/diagnosis/profileApi";
 
 // Reusable Form Field Component
-export const FormField = ({ label, name, type = "text" }: any) => (
+interface FormFieldProps {
+  label: string;
+  name: string;
+  type?: string;
+
+}
+
+export const FormField: React.FC<FormFieldProps> = ({
+  label,
+  name,
+  type = "text",
+  
+}) => (
   <div className="flex flex-col gap-1">
     <label className="text-sm font-semibold text-gray-700">{label}</label>
     <Field
@@ -128,7 +140,7 @@ const DiagnosisProfile = () => {
 
   const handleAvatarChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    setFieldValue: any
+    setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void
   ) => {
     const file = e.currentTarget.files?.[0];
     if (file) {
@@ -156,9 +168,13 @@ const DiagnosisProfile = () => {
       const res = await createDiagnosis(formData).unwrap();
       toast.success("Thanks for completing your profile!");
       console.log("Submitted:", res);
-    } catch (err: any) {
-      // console.error("Error:", err);
-      toast.error(err?.data?.message || "Failed to submit profile.");
+    } catch (err: unknown) {
+      if (err && typeof err === "object" && "data" in err) {
+        const error = err as { data?: { message?: string } };
+        toast.error(error.data?.message || "Failed to submit profile.");
+      } else {
+        toast.error("Failed to submit profile.");
+      }
     }
   };
 

@@ -8,12 +8,47 @@ import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { store } from "@/redux/store";
+import Image from "next/image";
+interface AmbulanceFormValues {
+  userId?: string;
+  registrationNumber: string;
+  experience: number;
+  gstNumber: string;
+  ambulanceNumber: string;
+  address: string;
+  avatar: File | null;
+  location: {
+    coordinates: string[];
+    city: string;
+    state: string;
+    pincode: string;
+    address: string;
+    landmark: string;
+  };
+  accountDetails: {
+    HolderName: string;
+    Ifsc: string;
+    accountNumber: string;
+    bankName: string;
+  };
+}
+
 
 import { useCreateAmbulanceMutation } from "../../../../redux/features/services/ambulance/profileApi";
 
+interface FormFieldProps {
+  label: string;
+  name: string;
+  type?: string;
+ 
+}
 
-// Reusable Form Field Component
-export const FormField = ({ label, name, type = "text" }: any) => (
+export const FormField: React.FC<FormFieldProps> = ({
+  label,
+  name,
+  type = "text",
+ 
+}) => (
   <div className="flex flex-col gap-1">
     <label className="text-sm font-semibold text-gray-700">{label}</label>
     <Field
@@ -135,7 +170,7 @@ const AmbulanceProfile = () => {
 
   const handleAvatarChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    setFieldValue: any
+    setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void
   ) => {
     const file = e.currentTarget.files?.[0];
     if (file) {
@@ -148,10 +183,10 @@ const AmbulanceProfile = () => {
     }
   };
 
-  const handleSubmit = async (values: any) => {
-    const formData = new FormData()
+  const handleSubmit = async (values: AmbulanceFormValues) => {
+    const formData = new FormData();
     if (values.avatar) formData.append("avatar", values.avatar);
-  
+
     formData.append("location", JSON.stringify(values.location));
     formData.append("accountDetails", JSON.stringify(values.accountDetails));
     const exclude = ["avatar", "location", "accountDetails"];
@@ -163,9 +198,13 @@ const AmbulanceProfile = () => {
       const res = await createAmbulance(formData).unwrap();
       toast.success("Thanks for completing your profile!");
       console.log("Submitted:", res);
-    } catch (err: any) {
-      // console.error("Error:", err);
-      toast.error(err?.data?.message || "Failed to submit profile.");
+    } catch (err: unknown) {
+      if (err && typeof err === "object" && "data" in err) {
+        const error = err as { data?: { message?: string } };
+        toast.error(error.data?.message || "Failed to submit profile.");
+      } else {
+        toast.error("Failed to submit profile.");
+      }
     }
   };
 
@@ -303,7 +342,7 @@ const AmbulanceProfile = () => {
                 </div>
                 {avatarPreview && (
                   <div className="flex justify-center md:justify-start">
-                    <img
+                    <Image
                       src={avatarPreview}
                       alt="Avatar Preview"
                       className="w-32 h-32 rounded-full object-cover border-2 border-gray-300 shadow"

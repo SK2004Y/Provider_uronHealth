@@ -171,6 +171,8 @@ console.log(`user register data serviceheader `,user)
                       <Image
                         src={user.avatar ? user.avatar : "/assests/avatar.png"}
                         alt="User Avatar"
+                        width={30}
+                        height={30}
                         className="w-[30px] h-[30px] rounded-full cursor-pointer"
                         onClick={() => setShowDropdown((prev) => !prev)} // Toggle on click
                       />

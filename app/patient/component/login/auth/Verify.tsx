@@ -16,6 +16,11 @@ import { useRouter } from "next/navigation";
 interface FormValues {
   otp: string;
 }
+interface CustomError {
+  data?: {
+    message?: string;
+  };
+}
 
 const VerifyOtpForm: React.FC = () => {
 
@@ -25,7 +30,7 @@ const VerifyOtpForm: React.FC = () => {
     useVerifyOtpMutation();
 
   // Retrieve the phone number from Redux state
-  const phone = useSelector((state: RootState) => state.auth.phone);
+  const phone = useSelector((state: store) => state.auth.phone);
 
   // Formik setup with Yup validation
   const formik = useFormik<FormValues>({
@@ -112,12 +117,9 @@ const VerifyOtpForm: React.FC = () => {
           </button>
 
           {/* Status Messages */}
-          {isError && (
-            // Display error text below button if mutation fails
+          {isError && error && (
             <p className="text-red-500 text-center text-sm mt-4">
-              {/* @ts-ignore */}
-              {/* {error?.data?.message || "Failed to verify OTP"} */}
-             
+              {(error as CustomError)?.data?.message || "Failed to verify OTP"}
             </p>
           )}
           {isSuccess && (

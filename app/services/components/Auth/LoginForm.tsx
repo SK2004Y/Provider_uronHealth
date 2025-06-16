@@ -33,7 +33,7 @@ const Login: FC<Props> = ({ setRoute, setOpen }) => {
 
   const router=useRouter();
   const user = useSelector((state: store) => state.auth.user);
-  console.log(`user_name ${user.name}`,user)
+  console.log(`user_name `,user)
   const [show, setShow] = useState(false);
   const [login, ] = useLoginMutation();
 

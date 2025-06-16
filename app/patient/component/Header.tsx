@@ -14,16 +14,17 @@ import {
 } from "@/redux/features/auth/authApi";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import LoginPage from "./register/page"; // assuming this is your Login component
+import OtpPopupForm from "./login/OtpPopupForm"; // assuming this is your Login component
 import {store} from "@/redux/store"
 // type Props = {};
 
 const Header= () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+ 
+  const [showOtp,setShowOtp]=useState(false);
   const [openSidebar, setOpenSidebar] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-
+const [Page,setPage]=useState(false);
   // const dispatch = useDispatch();
   const { user } = useSelector((state: store) => state.auth);
   const { data } = useSession();
@@ -57,8 +58,9 @@ const Header= () => {
 
   // Close dropdown when clicking outside
   useEffect(() => {
-    const handleClickOutside = (e: any) => {
-      if (!e.target.closest(".dropdown-avatar")) {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest(".dropdown-avatar")) {
         setShowDropdown(false);
       }
     };
@@ -77,8 +79,8 @@ const Header= () => {
   };
 
   // Close mobile sidebar when clicking overlay
-  const handleCloseSidebar = (e: any) => {
-    if (e.target.id === "screen") {
+  const handleCloseSidebar = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).id === "screen") {
       setOpenSidebar(false);
     }
   };
@@ -117,10 +119,14 @@ const Header= () => {
                   <Image
                     src={user.avatar || "/assests/avatar.png"}
                     alt="User Avatar"
+                    width={30}
+                    height={30}
                     className="w-[30px] h-[30px] rounded-full cursor-pointer"
                     onClick={() => setShowDropdown((prev) => !prev)}
                   />
-                  <span className="text-gray-700 hidden sm:block md:block lg:block">{user.name}</span>
+                  <span className="text-gray-700 hidden sm:block md:block lg:block">
+                    {user.name}
+                  </span>
 
                   {showDropdown && (
                     <div className="absolute  mt-2 w-44 bg-white rounded-md shadow-lg border z-50 text-black top-7 right-4 ">
@@ -143,7 +149,11 @@ const Header= () => {
                 <HiOutlineUserCircle
                   size={25}
                   className="cursor-pointer text-black "
-                  onClick={() => setOpen(true)}
+                  onClick={() => {
+                    setShowOtp(true);
+                    console.log(`click the ${showOtp}`);
+                    setPage(true);
+                  }}
                 />
               )}
             </div>
@@ -165,7 +175,11 @@ const Header= () => {
       )}
 
       {/* Render LoginPage when `open` is true */}
-      {open && <LoginPage />}
+      {Page && (
+        <>
+          <OtpPopupForm open={showOtp} onClose={() => setShowOtp(false)} />
+        </>
+      )}
     </>
   );
 };

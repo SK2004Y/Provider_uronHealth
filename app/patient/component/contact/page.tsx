@@ -11,7 +11,7 @@ const ContactPage = () => {
         </h1>
 
         <p className="text-gray-600 text-center mb-8">
-          We'd love to hear from you. Please fill out the form below, and our
+          We had love to hear from you. Please fill out the form below, and our
           support team will get back to you shortly.
         </p>
 

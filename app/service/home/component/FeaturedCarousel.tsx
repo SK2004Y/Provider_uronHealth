@@ -3,8 +3,22 @@ import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 
 // const SERVICES_PER_VIEW = 3;
+interface Location {
+  city?: string;
+  state?: string;
+}
 
-export default function FeaturedCarousel({ services }: { services: any[] }) {
+interface Service {
+  img?: string;
+  serviceName: string;
+  serviceType: string;
+  location?: Location;
+}
+interface FeaturedCarouselProps {
+  services: Service[];
+}
+
+export default function FeaturedCarousel({ services }: FeaturedCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activePage, setActivePage] = useState(0);
 
