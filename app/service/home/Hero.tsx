@@ -1,15 +1,11 @@
-
-
-
-//2nd 
-
+//2nd
 
 "use client";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { useAllServicesQuery } from "@/redux/features/patients/patientApi";// ✅ Combined API for all roles
+import { useAllServicesQuery } from "@/redux/features/patients/patientApi"; // ✅ Combined API for all roles
 import FeaturedCarousel from "./component/FeaturedCarousel"; // ✅ Reusable Carousel for each serviceType
-
+import Link from "next/link";
 
 interface Location {
   city?: string;
@@ -25,22 +21,43 @@ interface Service {
 
 // Optional dummy categories to display in homepage (can be from backend too)
 const categories = [
-  { img: "/icons/doctor.png", title: "Doctor" },
-  { img: "/icons/ambulance.png", title: "Ambulance" },
-  { img: "/icons/lab.png", title: "Diagnostics" },
-  { img: "/icons/resort.png", title: "Resorts" },
-  { img: "/icons/pharmacy.png", title: "Pharmacy" },
+  {
+    img: "/assests/doctor.jpg",
+    title: "Doctor",
+    url: "/services/pages/alldoctor",
+  },
+  {
+    img: "/assests/ambulance.png",
+    title: "Ambulance",
+    url: "/services/pages/allambulance",
+  },
+
+  {
+    img: "/assests/diagnosis.png",
+    title: "Diagnostics",
+    url: "/services/pages/alldiagnosis",
+  },
+  {
+    img: "/assests/resort.jpg",
+    title: "Resorts",
+    url: "/services/pages/allresort",
+  },
+  {
+    img: "/assests/pharmacy.jpg",
+    title: "Pharmacy",
+    url: "/services/pages/allpharmacy",
+  },
 ];
 
 export default function HomePage() {
   const suggestionBoxRef = useRef<HTMLDivElement>(null);
 
   // ✅ Fetch all services from a single backend API
-  const { data, isError,error } = useAllServicesQuery();
-  
+  const { data, isError, error } = useAllServicesQuery();
+
   const allServices = data?.services || [];
 
-console.log(`iserror on home ${isError} and error`,isError,error);
+  console.log(`iserror on home ${isError} and error`, isError, error);
 
   console.log("All Services:", allServices);
   // State for search functionality
@@ -48,7 +65,6 @@ console.log(`iserror on home ${isError} and error`,isError,error);
   const [filteredServices, setFilteredServices] = useState<Service[]>([]);
   const [suggestions, setSuggestions] = useState<Service[]>([]);
 
-  
   const [isSearching, setIsSearching] = useState(false);
 
   // ✅ Close suggestion dropdown when clicking outside
@@ -198,16 +214,21 @@ console.log(`iserror on home ${isError} and error`,isError,error);
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 max-w-6xl mx-auto">
               {categories.map((cat) => (
+                <Link href={cat.url } key={cat.title} >
                 <div
                   key={cat.title}
                   className="flex flex-col items-center bg-gray-100 p-4 rounded-lg hover:shadow transition"
                 >
-                  <Image src="/assests/resort.jpg" 
-                  alt={cat.title}
-                  
-                  width={60} height={60} />
+                  <Image
+                    src={cat.img}
+                    alt={cat.title}
+                    width={60}
+                    height={60}
+                  />
                   <p className="mt-3 font-medium">{cat.title}</p>
+
                 </div>
+                </Link>
               ))}
             </div>
           </section>

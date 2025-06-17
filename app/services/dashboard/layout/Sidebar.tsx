@@ -47,8 +47,10 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden sm:block sticky top-0 h-screen bg-blue-50 text-gray-800 transition-all duration-300
-          ${isCollapsed ? "w-16" : "w-64"} p-4`}
+        className={`hidden sm:block sticky top-0  bg-blue-50 text-gray-800 transition-all duration-300
+          ${
+            isCollapsed ? "w-16" : "w-64"
+          } p-4 overflow-y-auto custom-scrollbar bg-blue-10  `}
       >
         {/* Collapse Button */}
         <div className="flex justify-between items-center mb-6">
@@ -57,6 +59,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             onClick={toggleSidebar}
             className="text-xl text-gray-800 focus:outline-none"
           >
+            
             ☰
           </button>
         </div>

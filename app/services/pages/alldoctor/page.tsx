@@ -78,3 +78,5 @@ export default function AllDoctorPage() {
     </main>
   );
 }
+
+
