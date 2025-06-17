@@ -64,7 +64,7 @@ const DashboardLayout: FC<{ children: React.ReactNode }> = ({ children }) => {
       <main>{children}</main>
 
       <Suspense fallback={<div>Loading footer...</div>}>
-        <Footer />
+       
       </Suspense>
     </>
   );

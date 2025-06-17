@@ -8,7 +8,7 @@ interface Props {
 
  const page = (props: Props) => {
     return (
-      <div>
+      <div className="custom-scrollbar   bg-blue-10">
         <head>
           <link rel="icon" href="/company.png" />
         </head>

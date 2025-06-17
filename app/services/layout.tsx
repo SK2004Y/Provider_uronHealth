@@ -48,7 +48,7 @@ export default function RootLayout({
     <html lang="en">
       {/* dark mode logic in here  */}
       <body
-        className={`${poppins.variable} ${josefin.variable} !bg-white bg-no-repeat dark:bg-gradient-to-b  duration-300 `}
+        className={`${poppins.variable} ${josefin.variable} !bg-white bg-no-repeat dark:bg-gradient-to-b  duration-300 custom-scrollbar  overflow-auto bg-blue-10`}
       >
         <Providers>
           <SessionProvider>
