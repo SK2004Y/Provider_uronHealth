@@ -59,7 +59,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             onClick={toggleSidebar}
             className="text-xl text-gray-800 focus:outline-none"
           >
-            
+
             ☰
           </button>
         </div>
@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Mobile Sidebar (overlay style) */}
       {isMobileOpen && (
-        <aside className="sm:hidden fixed top-20 left-0 w-64 h-full bg-blue-50 z-50 p-4 shadow-lg">
+        <aside className="sm:hidden fixed top-20 left-0 w-64  bg-blue-50 z-50 p-4 shadow-lg">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-lg font-semibold">Hello, {userName}</h2>
             <button
