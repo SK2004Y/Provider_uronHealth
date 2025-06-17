@@ -83,7 +83,7 @@ console.log(`data is `,data)
   };
 
   return (
-    <div className="min-h-screen px-4 py-4 bg-gray-50">
+    <div className="min-h-screen px-4 py-1 bg-gray-50">
       {renderProfileComponent()}
     </div>
   );
