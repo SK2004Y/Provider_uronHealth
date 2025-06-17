@@ -1,6 +1,6 @@
 "use client";
-// import type { Metadata } from "next";
-// import { Inter } from "next/font/google";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 // import "../../../app/globals.css";
 
 import "../../../app/globals.css"
@@ -15,7 +15,7 @@ import { SessionProvider } from "next-auth/react";
 import React, { FC, useState } from "react";
 import { useLoadUserQuery } from "@/redux/features/api/apiSlice";
 import Loader from "../../component/Loader/Loader";
-import Header from ".././components/SeviceHeader"
+import Header from "../components/SeviceHeader"
 import ServiceDashboard from ".././pages/ServiceDashboard";
 import Footer from "../../service/home/Footer";
 import { SocketProvider } from "@/app/context/SocketContext";

@@ -22,26 +22,28 @@ const Page = () => {
 
 
   //checking profile completed or not 
-  const { data, isLoading, isError,  } = useCheckProfileQuery(
-    { userId: user?._id, role: user?.role },
-    { skip: !user?._id || !user?.role } // ✅ wait until user ID and role are present
-  );
-console.log(`data is `,data)
-  useEffect(() => {
-    if (data?.profileCompleted) {
-      router.push("/services");
-    }
-  }, [data,router]);
+  // const { data, isLoading, isError,  } = useCheckProfileQuery(
+  //   { userId: user?._id, role: user?.role },
+  //   { skip: !user?._id || !user?.role } // ✅ wait until user ID and role are present
+  // );
+// console.log(`data is `,data)
+  // useEffect(() => {
+  //   if (data?.profileCompleted) {
+  //     router.push("/services");
+  //   }
+  // }, [data,router]);
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Something went wrong...</div>;
+  // if (isLoading) return <div>Loading...</div>;
+  // if (isError) return <div>Something went wrong...</div>;
 
-  console.log(`user is  error`, isError);
+  const role=localStorage.getItem("role")
+
+  console.log(`user is  error`, role);
   console.log(user?.role,`user role check`);
   
 
   const renderProfileComponent = () => {
-    switch (user?.role) {
+    switch (role) {
       case "doctor":
         return <DoctorProfile />;
       // ... add other role-based forms

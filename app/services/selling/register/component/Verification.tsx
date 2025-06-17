@@ -12,9 +12,7 @@ import { useCheckProfileQuery } from "../../../../../redux/features/services/dpr
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setCurrentStep } from "../../../../../redux/features/onboarding/onboardingSlice";
-import {store} from "../../../../../redux/store";
-
-
+import { store } from "../../../../../redux/store";
 
 type Props = {
   setRoute: (route: string) => void;
@@ -26,41 +24,36 @@ const Verification: FC<Props> = ({ setRoute, emailRef, passwordRef }) => {
   const router = useRouter();
   const { token } = useSelector((state: any) => state.auth);
 
-  const [activation, { isSuccess:isActivationSucess,error: activationError }] = useActivationMutation();
+  const [
+    activation,
+    { isSuccess: isActivationSucess, error: activationError },
+  ] = useActivationMutation();
   const [login, { isSuccess: isLoginSuccess, error: loginError }] =
     useLoginMutation();
- 
-
-
-
 
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   const [otp, setOtp] = useState(["", "", "", ""]);
   const [invalidError, setInvalidError] = useState(false);
 
-//update a onboarding state
-const dispatch = useDispatch();
-const {user} = useSelector((state: store) => state.auth.user);
-console.log(`user_name `,user);
+  //update a onboarding state
+  const dispatch = useDispatch();
+  const  {user}  = useSelector((state: store) => state.auth.user);
+  console.log(`user_name `, user);
 
-if(user){
+  if (user) {
     const { data, isLoading, isError, refetch } = useCheckProfileQuery(
       { userId: user?._id, role: user?.role },
       { skip: !user?._id || !user?.role }
     );
-}
-
-
+  }
 
   useEffect(() => {
     inputRefs.current[0]?.focus(); // auto focus first box
   }, []);
   useEffect(() => {
     if (isActivationSucess) {
-     console.log(`activation success`)
-
-  
+      console.log(`activation success`);
     }
     if (activationError) {
       const message =
@@ -71,21 +64,19 @@ if(user){
     }
   }, [isActivationSucess, activationError]);
 
-
   useEffect(() => {
-    if(isLoginSuccess){
-        emailRef.current = "";
-        passwordRef.current = "";
-        toast.success("Please Complete your profile");
-        dispatch(setCurrentStep(2));
-      
-          router.push(`/services/selling/component/complete_profile`);
-       
+    if (isLoginSuccess) {
+      emailRef.current = "";
+      passwordRef.current = "";
+      toast.success("Please Complete your profile");
+      dispatch(setCurrentStep(2));
+
+      router.push(`/services/selling/component/complete_profile`);
     }
     if (loginError) {
       toast.error("Login failed, please try again");
     }
-  }, [loginError,isLoginSuccess]);
+  }, [loginError, isLoginSuccess]);
 
   const handleInputChange = (index: number, value: string) => {
     setInvalidError(false);
@@ -124,12 +115,12 @@ if(user){
     }
 
     try {
-     const resp= await activation({
+      const resp = await activation({
         activation_token: token,
         activation_code: code,
       }).unwrap();
 
-      console.log(`activation response`,resp);
+      console.log(`activation response`, resp);
 
       // auto-login using refs
       const email = emailRef.current;
@@ -144,19 +135,17 @@ if(user){
       const res = await login({ email, password }).unwrap();
       localStorage.setItem("token", res.accessToken);
 
-    
       // cleanup
       emailRef.current = "";
       passwordRef.current = "";
-      
     } catch (err: any) {
-        if (err?.data?.message) {
-            // toast.error(err.data.message);
-            // setInvalidError(true);
-        } else {
-            console.error("An error occurred during verification:", err);
-            // toast.error("Verification failed. Please try again.");
-        }
+      if (err?.data?.message) {
+        // toast.error(err.data.message);
+        // setInvalidError(true);
+      } else {
+        console.error("An error occurred during verification:", err);
+        // toast.error("Verification failed. Please try again.");
+      }
     }
   };
 

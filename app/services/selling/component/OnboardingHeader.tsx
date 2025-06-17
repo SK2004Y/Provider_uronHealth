@@ -16,7 +16,7 @@ const steps: Step[] = [
 
 const OnboardingHeader = ({ currentStep }: { currentStep: number }) => {
   return (
-    <div className="flex justify-center items-center bg-blue-50 gap-6 py-6 mt-20">
+    <div className="flex justify-center items-center bg-blue-50 gap-6 py-6 mt-20 border-t-red-400">
       {steps.map((step, index) => {
         const stepNumber = index + 1;
         const isCompleted = stepNumber < currentStep;

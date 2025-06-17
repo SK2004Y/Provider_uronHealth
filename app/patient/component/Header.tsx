@@ -16,6 +16,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import OtpPopupForm from "./login/OtpPopupForm"; // assuming this is your Login component
 import {store} from "@/redux/store"
+import { persistor } from "@/redux/store";
 // type Props = {};
 
 const Header= () => {
@@ -71,11 +72,25 @@ const [Page,setPage]=useState(false);
   const handleLogout = async () => {
     try {
     await logout().unwrap();
+    localStorage.clear();
  
       router.push("/");
     } catch (err) {
       console.error("Failed to logout:", err);
     }
+    finally {
+
+            persistor.purge().then(() => {
+              console.log("Redux state purged.");
+              router.push("/");
+            });
+            localStorage.removeItem("token"); // or whatever token key you're using
+            localStorage.clear();
+            sessionStorage.clear(); // optional
+            // Optional: reset Redux store
+            // dispatch(resetAuth()); // if you have such a slice action
+            router.push("/"); // or login page
+          }
   };
 
   // Close mobile sidebar when clicking overlay

@@ -39,6 +39,7 @@ const params = useParams();
 const router=useRouter();
 
 const role = params?.role as string;
+localStorage.setItem("role",role);
   console.log(`Role from URL: ${role}`,role);
   const emailRef = useRef<string>("");
   const passwordRef = useRef<string>("");
