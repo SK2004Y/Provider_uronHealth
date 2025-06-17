@@ -14,7 +14,7 @@ import React, { FC } from "react";
 import { useLoadUserQuery } from "@/redux/features/api/apiSlice";
 import Loader from "./component/Loader/Loader";
 // import Header from "./services/components/SeviceHeader"
-
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import Header from "./patient/component/Header";
 import { SocketProvider } from "./context/SocketContext";
@@ -53,6 +53,7 @@ export default function RootLayout({
           <SocketProvider>
   
               <Custom>{children}</Custom>
+             <SpeedInsights/>
               <Toaster position="top-center" reverseOrder={false} />
               </SocketProvider>
           </SessionProvider>

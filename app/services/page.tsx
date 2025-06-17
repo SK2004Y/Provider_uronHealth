@@ -8,10 +8,13 @@ interface Props {
 
  const page = (props: Props) => {
     return (
-        <div>
-           <HomePage/>
-        </div>
-    )
+      <div>
+        <head>
+          <link rel="icon" href="/company.png" />
+        </head>
+        <HomePage />
+      </div>
+    );
 }
 
 export default page;

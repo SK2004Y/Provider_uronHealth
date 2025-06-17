@@ -1,5 +1,5 @@
 "use client"; //use because clients in app folder
-import React from "react";
+import React from "react"
 import Heading from "./utils/Heading";
 
 import HomePage from "./service/home/Hero";
@@ -12,24 +12,20 @@ const Page = () => {
 
 
   return (
-    <div className="">
+    <div>
+      <head>
+        <link rel="icon" href="/company.png" />
+      </head>
       <Heading
         // title in header
         title="UronHealth"
         description="Elearning is a platform for students to learn and get help from teachers"
         keywords="Programming ,MERN, Redux,Machine Learning"
       />
- <HomePage/>
-   
 
+      <HomePage />
 
-   
-
-
-
-   <Footer/>
-
-   
+      <Footer />
     </div>
   );
 };

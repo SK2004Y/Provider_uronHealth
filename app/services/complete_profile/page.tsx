@@ -17,7 +17,7 @@ import MedicineShopProfile from "./component/MedicineProfile";
 // ... other imports
 
 const Page = () => {
-  const user = useSelector((state: store) => state.auth.user);
+  const user = useSelector((state: any) => state.auth.user);
   const router = useRouter();
 
 

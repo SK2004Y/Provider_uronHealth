@@ -74,6 +74,7 @@ const Custom: FC<{ children: React.ReactNode }> = ({ children }) => {
         <Loader />
       ) : (
         <>
+         
           <Header
             open={open}
             setOpen={setOpen}
