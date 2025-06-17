@@ -59,7 +59,7 @@ console.log(`user register data serviceheader `,user)
         // ✅ Purge redux-persist storage
         persistor.purge().then(() => {
           console.log("Redux state purged.");
-          router.push("/");
+          router.push("/services");
         });
         localStorage.removeItem("token"); // or whatever token key you're using
         sessionStorage.clear(); // optional
@@ -146,13 +146,13 @@ console.log(`user register data serviceheader `,user)
                   {/* if user don't login then shows after login hidden */}
                   {user ? (
                     <Link href="/services/selling/register">
-                      <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl shadow-md transition duration-300 mr-4 hidden">
+                      <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl shadow-md transition duration-300 mr-4 hidden cursor-pointer">
                         Start Selling
                       </button>
                     </Link>
                   ) : (
-                    <Link href="/services/selling/register">
-                      <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl shadow-md transition duration-300 mr-4">
+                    <Link href="/services/selling/register ">
+                      <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl shadow-md transition duration-300 mr-4 cursor-pointer">
                         Start Selling
                       </button>
                     </Link>
@@ -182,6 +182,7 @@ console.log(`user register data serviceheader `,user)
                           <Link
                             href="/services/dashboard"
                             className="px-4 py-2 hover:bg-gray-100 block"
+                            prefetch={false}
                           >
                             Dashboard
                           </Link>
@@ -216,7 +217,7 @@ console.log(`user register data serviceheader `,user)
 
                       <Link href="">
                         <button
-                          className="bg-white text-blue-600 border border-blue-600 hover:bg-blue-50 font-semibold py-2 px-4 rounded-xl shadow-sm transition duration-300 mr-2"
+                          className="bg-white text-blue-600 border border-blue-600 hover:bg-blue-50 font-semibold py-2 px-4 rounded-xl shadow-sm transition duration-300 mr-2 cursor-pointer"
                           onClick={() => setOpen(true)}
                         >
                           Login

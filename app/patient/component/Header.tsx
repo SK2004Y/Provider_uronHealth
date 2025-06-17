@@ -125,7 +125,7 @@ const [Page,setPage]=useState(false);
                     onClick={() => setShowDropdown((prev) => !prev)}
                   />
                   <span className="text-gray-700 hidden sm:block md:block lg:block">
-                    {user.name}
+                   
                   </span>
 
                   {showDropdown && (
