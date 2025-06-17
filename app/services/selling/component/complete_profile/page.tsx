@@ -26,6 +26,8 @@ const Page = () => {
     { userId: user?._id, role: user?.role },
     { skip: !user?._id || !user?.role } // ✅ wait until user ID and role are present
   );
+
+  const role=localStorage.getItem("role")
 console.log(`data is `,data)
   useEffect(() => {
     if (data?.profileCompleted) {
@@ -33,15 +35,14 @@ console.log(`data is `,data)
     }
   }, [data]);
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Something went wrong...</div>;
+  // if (isLoading) return <div>Loading...</div>;
+  // if (isError) return <div>Something went wrong...</div>;
 
-  console.log(`user is  error`, isError);
-  console.log(user?.role,`user role check`);
+
   
 
   const renderProfileComponent = () => {
-    switch (user?.role) {
+    switch (role) {
       case "doctor":
         return <DoctorProfile />;
       // ... add other role-based forms
@@ -82,7 +83,7 @@ console.log(`data is `,data)
   };
 
   return (
-    <div className="min-h-screen px-4 py-8 bg-gray-50">
+    <div className="min-h-screen px-4 py-4 bg-gray-50">
       {renderProfileComponent()}
     </div>
   );
