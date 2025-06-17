@@ -226,7 +226,7 @@ console.log(`user register data serviceheader `,user)
                     </>
                   )}
 
-                  <div className="800px:hidden block md:hidden sm:hidden lg:hidden">
+                  <div className="800px:hidden block md:hidden sm:hidden lg:hidden ml-5">
                     <HiOutlineMenuAlt3
                       size={25}
                       className="cursor-pointer  text-black "
