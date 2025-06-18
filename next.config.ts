@@ -1,9 +1,5 @@
-import type { NextConfig } from "next";
-
-
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   experimental: {
     reactRoot: true,
     suppressHydrationWarning: true,
@@ -14,13 +10,9 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true, // ✅ ignores ESLint errors in build
   },
-};
-
-
-
-export default nextConfig;
-module.exports = {
   images: {
-    domains: ["res.cloudinary.com"],
+    domains: ["res.cloudinary.com"], // ✅ Image domain allowed
   },
 };
+
+module.exports = nextConfig;
