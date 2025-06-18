@@ -1,23 +1,3 @@
-// "use client"
-// import Footer from "../../../service/home/Footer"
-// const DashboardLayout = ({ sidebar, children }: any) => {
-//   return (
-//     <div
-//       className="flex  overflow-hidden container mx-auto mt-20"
-//       style={{ height: "calc(100vh - 80px)" }}
-//     >
-//       <div className="flex-shrink-0">{sidebar}</div>
-//       <main className="flex-1 custom-scrollbar  overflow-auto bg-blue-10 p-4 ">
-//         {children}
-//       </main>
-
-
-//     </div>
-//   );
-// };
-
-// export default DashboardLayout;
-
 
 //2nd 
 "use client";

@@ -9,23 +9,20 @@ export const apiSlice = createApi({
   }),
 
 
-
-
-  
   // tagTypes: ["DoctorServices", "DoctorService"],
   endpoints: (builder) => ({
     refreshToken: builder.query({
       query: (data) => ({
         url: "refresh",
         method: "GET",
-        credentials: "include" as const,
+        credentials: "include",
       }),
     }),
     loadUser: builder.query({
       query: (data) => ({
         url: "me",
         method: "GET",
-        credentials: "include" as const,
+        credentials: "include",
       }),
 
       async onQueryStarted(arg, { queryFulfilled, dispatch }) {

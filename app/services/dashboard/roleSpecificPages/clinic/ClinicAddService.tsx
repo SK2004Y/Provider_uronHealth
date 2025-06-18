@@ -142,6 +142,7 @@ const ClinicServiceForm = () => {
     formikHelpers: FormikHelpers<typeof initialValues>
   ) => {
     const formData = new FormData();
+    console.log(`clinic service created hit`);
     formData.append("userId", values.userId);
     formData.append("category", values.category);
     values.modes.forEach((m, i) => formData.append(`modes[${i}]`, m));
@@ -374,10 +375,10 @@ const ClinicServiceForm = () => {
                   setAction("save");
                   submitForm();
                 }}
-                disabled={isLoading}
+                // disabled={isLoading}
                 className={`${styles.button} ${styles.save}`}
               >
-                Save
+               create
               </button>
               <button
                 type="button"

@@ -396,45 +396,66 @@ const RadiologyServiceForm = () => {
                   type="button"
                   className="text-blue-600 underline text-sm cursor-pointer"
                   onClick={async () => {
-                    if (navigator.geolocation) {
-                      navigator.geolocation.getCurrentPosition(async (pos) => {
-                        const { latitude, longitude } = pos.coords;
-                        const res = await fetch(
-                          `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
-                        );
-                        const data = await res.json();
-                        const locData = {
-                          coordinates: [
-                            longitude.toString(),
-                            latitude.toString(),
-                          ],
-                          city: data.address.city || "",
-                          state: data.address.state || "",
-                          pincode: data.address.postcode || "",
-                          address: data.display_name || "",
-                          landmark:
-                            data.address.suburb ||
-                            data.address.neighbourhood ||
-                            "",
-                        };
-                        // Update Formik fields
-                        setFieldValue("location", locData);
-                        toast.success("Location fetched successfully!");
-                      });
-                    } else {
+                    if (!navigator.geolocation) {
                       toast.error(
                         "Geolocation is not supported by this browser."
                       );
+                      return;
                     }
+
+                    navigator.geolocation.getCurrentPosition(
+                      async (pos) => {
+                        const { latitude, longitude } = pos.coords;
+
+                        try {
+                          const res = await fetch(
+                            `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
+                          );
+
+                          if (!res.ok) throw new Error("Geocoding API error");
+
+                          const data = await res.json();
+
+                          const locData = {
+                            coordinates: [
+                              longitude.toString(),
+                              latitude.toString(),
+                            ],
+                            city: data.address?.city || "",
+                            state: data.address?.state || "",
+                            pincode: data.address?.postcode || "",
+                            address: data.display_name || "",
+                            landmark:
+                              data.address?.suburb ||
+                              data.address?.neighbourhood ||
+                              "",
+                          };
+
+                          setFieldValue("location", locData);
+                          toast.success("Location fetched successfully!");
+                        } catch (err) {
+                          console.error("Error fetching geocoding:", err);
+                          toast.error("Failed to fetch address from location.");
+                        }
+                      },
+                      (err) => {
+                        console.error("Geolocation error:", err);
+                        if (err.code === 1) {
+                          toast.error(
+                            "Please allow location access to use this feature."
+                          );
+                        } else {
+                          toast.error("Failed to get current location.");
+                        }
+                      }
+                    );
                   }}
                 >
                   📍Share Location
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-           
-              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
 
             {/* <div className="md:col-span-2">

@@ -15,8 +15,9 @@ import ServicesPage from "../../roleSpecificPages/doctor/AllServicesPage";
 
 const AddService = () => {
   const user = useSelector((state: store) => state.auth.user);
+  const role = user?.role || localStorage.getItem("role");
 
-  switch (user.role) {
+  switch (role) {
     case "doctor":
       return <><ServicesPage/> </>;
     case "hospital":
