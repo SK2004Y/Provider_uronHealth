@@ -12,7 +12,7 @@ export const profileApi = apiSlice.injectEndpoints({
         url: "radiology/create-profile",
         method: "POST",
         body: formData,
-        credentials: "include" as const,
+        credentials: "include",
         // formData:true,
       }),
     }),
