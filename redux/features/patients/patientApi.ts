@@ -68,6 +68,52 @@ export const profileApi = apiSlice.injectEndpoints({
       transformResponse: (raw: { data: any[] }) => raw.data,
     }),
 
+    // radiology services
+    fetchRadiology: builder.query<
+      any[],
+      { q?: string; lat?: number; lng?: number }
+    >({
+      // 2. Build the URL with query-string params
+      query: ({ q, lat, lng }) => {
+        const params = new URLSearchParams();
+        if (q) params.append("q", q);
+        if (lat != null && lng != null) {
+          params.append("lat", lat.toString());
+          params.append("lng", lng.toString());
+        }
+        return `/radiologyService/p?${params.toString()}`;
+      },
+      // you can transformResponse here if you want to pluck out `data`
+      transformResponse: (raw: { data: any[] }) => raw.data,
+    }),
+
+
+
+    //all resort services fetch 
+    fetchResorts: builder.query<
+      any[],
+      { q?: string; lat?: number; lng?: number }
+    >({
+      // 2. Build the URL with query-string params
+      query: ({ q, lat, lng }) => {
+        const params = new URLSearchParams();
+        if (q) params.append("q", q);
+        if (lat != null && lng != null) {
+          params.append("lat", lat.toString());
+          params.append("lng", lng.toString());
+        }
+        return `/resortServices/p?${params.toString()}`;
+      },
+      // you can transformResponse here if you want to pluck out `data`
+      transformResponse: (raw: { data: any[] }) => raw.data,
+    }),
+
+
+
+
+
+
+
     DoctorById: builder.query<any, string>({
       query: (id) => `/doctorService/${id}`,
     }),

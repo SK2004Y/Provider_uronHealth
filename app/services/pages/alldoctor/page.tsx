@@ -7,7 +7,7 @@ import { useFetchDoctorsQuery } from "@/redux/features/patients/patientApi";
 import SearchAndFilterBar from "../component/SearchAndFilterBar";
 import DoctorServiceCard from "../component/DoctorServiceCard";
 import Loader from "../../../component/Loader/Loader";
-import Link from "next/link";
+
 interface SearchCriteria {
   q?: string;
   lat?: number;
@@ -50,6 +50,7 @@ export default function AllDoctorPage() {
       {/* --- Search & Filter --- */}
       <SearchAndFilterBar onSearch={handleSearch} />
 
+      <h2 className="text-center bg-white shadow ">Doctor Services</h2>
       <section className="max-w-7xl mx-auto px-6 pb-12">
         {/* --- Doctor Cards Grid --- */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
@@ -78,5 +79,4 @@ export default function AllDoctorPage() {
     </main>
   );
 }
-
 
