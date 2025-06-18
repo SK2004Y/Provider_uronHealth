@@ -124,14 +124,14 @@ const router= useRouter()
               }}
             >
               {Array.isArray(service.image) && service.image.length >= 0 ? (
-                <Image
-                  src={service.image[0].url}
-                  alt="Service image"
-                  width={500}
-                  height={300}
-                  className="rounded-t-lg object-cover w-full h-[200px]"
-                />
-               
+                <div className="relative w-full h-[200px]">
+                  <Image
+                    src={service.image[0].url}
+                    alt="Service image"
+                    fill
+                    className="object-cover rounded-t-lg"
+                  />
+                </div>
               ) : (
                 <div className="w-full h-[200px] bg-gray-200 flex items-center justify-center text-gray-500 text-sm rounded-t-lg">
                   No Image Available

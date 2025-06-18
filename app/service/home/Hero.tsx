@@ -47,6 +47,11 @@ const categories = [
     title: "Pharmacy",
     url: "/services/pages/allpharmacy",
   },
+  {
+    img: "/assests/radiology.jpg",
+    title: "Radiology",
+    url: "/services/pages/allradiology",
+  },
 ];
 
 export default function HomePage() {

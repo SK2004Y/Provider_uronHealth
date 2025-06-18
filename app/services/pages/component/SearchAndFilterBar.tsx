@@ -157,7 +157,7 @@ export default function SearchAndFilterBar({
         className={`
           bg-white p-6 rounded-2xl shadow-md
           transition-transform duration-300
-          max-w-4xl mx-auto mb-8
+          max-w-4xl mx-auto  mb-0 md:mb-8
           flex flex-col md:flex-row items-center gap-4
           ${
             showMobileForm

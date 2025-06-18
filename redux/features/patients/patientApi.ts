@@ -81,7 +81,7 @@ export const profileApi = apiSlice.injectEndpoints({
           params.append("lat", lat.toString());
           params.append("lng", lng.toString());
         }
-        return `/radiologyService/p?${params.toString()}`;
+        return `/radiologyServices/p?${params.toString()}`;
       },
       // you can transformResponse here if you want to pluck out `data`
       transformResponse: (raw: { data: any[] }) => raw.data,
@@ -143,4 +143,6 @@ export const {
   useDoctorByIdQuery,
   useAllServicesQuery,
   useFetchDoctorsQuery,
+  useFetchRadiologyQuery,
+  useFetchResortsQuery,
 } = profileApi;
