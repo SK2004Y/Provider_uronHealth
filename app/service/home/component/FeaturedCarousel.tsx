@@ -123,7 +123,7 @@ const router= useRouter()
                 maxWidth: "400px", // optional max width so cards don't get too wide on huge desktops
               }}
             >
-              {Array.isArray(service.image) && service.image.length > 0 ? (
+              {Array.isArray(service.image) && service.image.length >= 0 ? (
                 <Image
                   src={service.image[0].url}
                   alt="Service image"
