@@ -1,10 +1,6 @@
 import type { NextConfig } from "next";
 
-module.exports = {
-  images: {
-    domains: ["res.cloudinary.com"],
-  },
-};
+
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -20,4 +16,11 @@ const nextConfig: NextConfig = {
   },
 };
 
+
+
 export default nextConfig;
+module.exports = {
+  images: {
+    domains: ["res.cloudinary.com"],
+  },
+};
