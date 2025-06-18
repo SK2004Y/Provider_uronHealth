@@ -124,16 +124,13 @@ const router= useRouter()
               }}
             >
               {Array.isArray(service.image) && service.image.length > 0 ? (
-                service.image.map((img: any, index: number) => (
-                  <Image
-                    key={img._id || index}
-                    src={img.url}
-                    alt="Service image"
-                    width={500}
-                    height={300}
-                    className="rounded-t-lg object-cover w-full h-[200px] mb-2"
-                  />
-                ))
+                <Image
+                  src={service.image[0].url}
+                  alt="Service image"
+                  width={500}
+                  height={300}
+                  className="rounded-t-lg object-cover w-full h-[200px]"
+                />
               ) : (
                 <div className="w-full h-[200px] bg-gray-200 flex items-center justify-center text-gray-500 text-sm rounded-t-lg">
                   No Image Available
