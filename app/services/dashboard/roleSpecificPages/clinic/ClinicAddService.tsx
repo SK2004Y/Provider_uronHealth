@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { store } from "@/redux/store";
 // import styles from "../../../../styles/Service.styles/styles"; // CSS module exported as TS
 import styles from "../../../../styles/Service.styles"
+import Image from "next/image";
 // Define static options
 const CATEGORIES = [
   { value: "Consultancy", label: "Consultancy" },
@@ -212,7 +213,7 @@ const ClinicServiceForm = () => {
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
-        {({ values,  submitForm }) => (
+        {({ values, submitForm }) => (
           <Form className={styles.formGrid}>
             {/* Category */}
             <div className={styles.fullWidth}>
@@ -380,7 +381,7 @@ const ClinicServiceForm = () => {
                     key={idx}
                     className="relative w-24 h-24 border rounded overflow-hidden"
                   >
-                    <img
+                    <Image
                       src={src}
                       alt={`preview-${idx}`}
                       className="object-cover w-full h-full"
@@ -398,17 +399,17 @@ const ClinicServiceForm = () => {
             </div>
 
             {/* Submit Buttons */}
-            <div className={styles.buttonGroup}>
+            <div className="md:col-span-2 flex gap-4">
               <button
                 type="button"
                 onClick={() => {
                   setAction("save");
                   submitForm();
                 }}
-                // disabled={isLoading}
-                className={`${styles.button} ${styles.save}`}
+                disabled={isLoading}
+                className="flex-1 bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
               >
-               create
+                {isLoading && action === "save" ? "Saving..." : "Save"}
               </button>
               <button
                 type="button"
@@ -417,9 +418,11 @@ const ClinicServiceForm = () => {
                   submitForm();
                 }}
                 disabled={isLoading}
-                className={`${styles.button} ${styles.saveNew}`}
+                className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
               >
-                Save & New
+                {isLoading && action === "save_new"
+                  ? "Saving..."
+                  : "Save & New"}
               </button>
             </div>
           </Form>

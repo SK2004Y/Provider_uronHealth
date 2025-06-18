@@ -418,7 +418,7 @@ const ResortServiceForm = () => {
                 disabled={isLoading}
                 className={`${styles.button} ${styles.save}`}
               >
-                Save & Next
+                {isLoading && action === "save" ? "Saving..." : "Save"}
               </button>
               <button
                 type="button"
@@ -429,7 +429,9 @@ const ResortServiceForm = () => {
                 disabled={isLoading}
                 className={`${styles.button} ${styles.saveNew}`}
               >
-                Save & New
+                {isLoading && action === "save_new"
+                  ? "Saving..."
+                  : "Save & New"}
               </button>
             </div>
           </Form>
