@@ -5,7 +5,7 @@ import {
   useGetDoctorServiceByIdQuery,
   useDeleteDoctorServiceMutation,
   useToggleDoctorServiceFieldMutation,
-} from "../../../../../redux/features/services/dprofile/ServiceApi";
+} from "../../../../../../redux/features/services/dprofile/ServiceApi";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import ToggleSwitch from "@/components/ui/ToggleSwitch"; // your custom switch
@@ -57,13 +57,19 @@ export default function ServiceDetailPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-6 space-y-6 container">
-      <Image
-        src={image}
-        alt={serviceName}
-        width={800}
-        height={300}
-        className="w-full h-64 object-cover rounded-md"
-      />
+      {image?.url ? (
+        <Image
+          src={image.url}
+          alt={serviceName}
+          width={800}
+          height={300}
+          className="w-full h-64 object-cover rounded-md"
+        />
+      ) : (
+        <div className="w-full h-64 bg-gray-200 rounded-md flex items-center justify-center text-gray-500">
+          No Image Available
+        </div>
+      )}
       <h1 className="text-3xl font-bold">{serviceName}</h1>
       <p className="text-xl text-green-600">₹{fee}</p>
       <p className="text-gray-700">{description}</p>
@@ -102,7 +108,9 @@ export default function ServiceDetailPage() {
       {/* Action Buttons */}
       <div className="flex gap-4 mt-6">
         <button
-          onClick={() => router.push(`/services/component/AllServices/edit/${id}`)}
+          onClick={() =>
+            router.push(`/services/component/AllServices/edit/${id}`)
+          }
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
         >
           Edit

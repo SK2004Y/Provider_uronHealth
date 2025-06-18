@@ -9,7 +9,7 @@ export const apiSlice = createApi({
   }),
 
 
-  // tagTypes: ["DoctorServices", "DoctorService"],
+  tagTypes: ["DoctorServices", "DoctorService"],
   endpoints: (builder) => ({
     refreshToken: builder.query({
       query: (data) => ({

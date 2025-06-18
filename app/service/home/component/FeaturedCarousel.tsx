@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-
+import { useRouter} from "next/navigation";
 // const SERVICES_PER_VIEW = 3;
 interface Location {
   city?: string;
@@ -21,6 +21,7 @@ interface FeaturedCarouselProps {
 export default function FeaturedCarousel({ services }: FeaturedCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activePage, setActivePage] = useState(0);
+const router= useRouter()
 
   // Show 3 services per page on desktop, 1 on mobile
   const SERVICES_PER_VIEW_DESKTOP = 3;
@@ -79,6 +80,17 @@ export default function FeaturedCarousel({ services }: FeaturedCarouselProps) {
     return () => clearInterval(interval);
   }, [activePage, totalPages]);
 
+
+  const handleViewDetails = (service: any) => {
+    router.push(`/services/component/AllServices/${service.serviceType}/${service._id}`);
+  };
+
+  const handleBookService = (service: any) => {
+    router.push(`/book/${service.serviceType}/${service._id}`);
+  };
+
+
+
   return (
     <section className="py-12 px-4 bg-gray-50">
       {/* <h2 className="text-2xl font-semibold text-center mb-8">
@@ -111,10 +123,21 @@ export default function FeaturedCarousel({ services }: FeaturedCarouselProps) {
                 maxWidth: "400px", // optional max width so cards don't get too wide on huge desktops
               }}
             >
-              {service.img ? (
+              {Array.isArray(service.image) && service.image.length > 0 ? (
+                service.image.map((img: any, index: number) => (
+                  <Image
+                    key={img._id || index}
+                    src={img.url}
+                    alt="Service image"
+                    width={500}
+                    height={300}
+                    className="rounded-t-lg object-cover w-full h-[200px] mb-2"
+                  />
+                ))
+              ) : service.image?.url ? (
                 <Image
-                  src={service.img}
-                  alt={service.name || "Service image"}
+                  src={service.image.url}
+                  alt="Service image"
                   width={500}
                   height={300}
                   className="rounded-t-lg object-cover w-full h-[200px]"
@@ -124,6 +147,7 @@ export default function FeaturedCarousel({ services }: FeaturedCarouselProps) {
                   No Image Available
                 </div>
               )}
+
               <div className="p-4">
                 <h3 className="font-semibold text-lg">{service.serviceName}</h3>
                 <p className="text-gray-500">{service.serviceType}</p>
@@ -132,6 +156,24 @@ export default function FeaturedCarousel({ services }: FeaturedCarouselProps) {
                     ? `${service.location.city}, ${service.location.state}`
                     : "Location not available"}
                 </p>
+
+                <div className="flex justify-between mt-4 gap-3">
+                  {/* View Details */}
+                  <button
+                    onClick={() => handleViewDetails(service)}
+                    className="flex-1 bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white text-sm font-medium py-2.5 px-4 rounded-lg shadow-sm hover:shadow-md transition-all duration-200"
+                  >
+                    View Details
+                  </button>
+
+                  {/* Book Now */}
+                  <button
+                    onClick={() => handleBookService(service)}
+                    className="flex-1 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-medium py-2.5 px-4 rounded-lg shadow-sm hover:shadow-md transition-all duration-200"
+                  >
+                    Book Now
+                  </button>
+                </div>
               </div>
             </div>
           ))}
