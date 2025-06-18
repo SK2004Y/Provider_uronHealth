@@ -87,28 +87,28 @@ const ClinicServiceForm = () => {
   const initialValues = {
     userId: user?._id || "",
     category: "",
-    modes: [] as string[],
+    modes: [],
     serviceName: "",
     description: "",
-    offlinePrice: "",
-    onlinePrice: "",
     estimatedPrice: "",
+    // offlinePrice: "",
+    onlinePrice: "",
     homeServicePrice: "",
     hybridServicePrice: "",
     e_clinicServicePrice: "",
-  
-    address: geo.address,
+    address: geo.address || "",
     location: {
-      coordinates: [geo.lon, geo.lat],
-      city: geo.city,
-      state: geo.state,
-      pincode: geo.pincode,
-      landmark: geo.landmark,
+      coordinates: [geo.lon || "0", geo.lat || "0"],
+      city: geo.city || "",
+      state: geo.state || "",
+      pincode: geo.pincode || "",
+      landmark: geo.landmark || "",
     },
   };
-
+  
   // Validation schema
   const validationSchema = Yup.object({
+
     category: Yup.string().required("Select a category"),
     modes: Yup.array().min(1, "Select at least one mode"),
     serviceName: Yup.string().required("Service name required"),
@@ -130,46 +130,76 @@ const ClinicServiceForm = () => {
       is: (m: string[]) => m.includes("Online"),
       then: (s) => s.required().min(0),
     }),
-    offlinePrice: Yup.number().when("modes", {
-      is: (m: string[]) => m.includes("Online"),
-      then: (s) => s.required().min(0),
-    }),
+    // offlinePrice: Yup.number().when("modes", {
+    //   is: (m: string[]) => m.includes("Online"),
+    //   then: (s) => s.required().min(0),
+    // }),
   });
 
-  // Submit logic
+  
+  //handle submit 
+
   const handleSubmit = async (
     values: typeof initialValues,
     formikHelpers: FormikHelpers<typeof initialValues>
   ) => {
     const formData = new FormData();
-    console.log(`clinic service created hit`);
+
+    console.log("Clinic service creation initiated...");
     formData.append("userId", values.userId);
     formData.append("category", values.category);
-    values.modes.forEach((m, i) => formData.append(`modes[${i}]`, m));
+    values.modes.forEach((mode, i) => {
+      formData.append(`modes[${i}]`, mode);
+    });
+
     formData.append("serviceName", values.serviceName);
     formData.append("description", values.description);
-    formData.append("onlinePrice", values.onlinePrice);
-    formData.append("estimatedPrice", values.estimatedPrice);
-    formData.append("offlinePrice", values.offlinePrice);
-    formData.append("onlinePrice", values.onlinePrice);
-    formData.append("homeServicePrice", values.homeServicePrice);
-    formData.append("hybridServicePrice", values.hybridServicePrice);
-    formData.append("e_clinicServicePrice", values.e_clinicServicePrice);
+    formData.append("onlinePrice", values.onlinePrice?.toString() || "0");
+    formData.append("estimatedPrice", values.estimatedPrice?.toString() || "0");
+    formData.append("offlinePrice", values.offlinePrice?.toString() || "0");
+    formData.append(
+      "homeServicePrice",
+      values.homeServicePrice?.toString() || "0"
+    );
+    formData.append(
+      "hybridServicePrice",
+      values.hybridServicePrice?.toString() || "0"
+    );
+    formData.append(
+      "e_clinicServicePrice",
+      values.e_clinicServicePrice?.toString() || "0"
+    );
 
+    formData.append("address", values.address);
     formData.append("location", JSON.stringify(values.location));
-    images.forEach((img, idx) => formData.append(`serviceImages`, img));
+
+    images.forEach((img) => formData.append("serviceImages", img));
+
+    // Debug: Log all form data
+    for (let [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
 
     try {
-     const res=  await createClinicService(formData).unwrap();
-     console.log(`response of clinic`,res);
+      const res = await createClinicService(formData).unwrap();
+      console.log("Clinic service creation response:", res);
+
       toast.success("Service created successfully");
-      action === "save_new"
-        ? formikHelpers.resetForm()
-        : router.push("/services/dashboard");
+      if (action === "save_new") {
+        formikHelpers.resetForm();
+        setImages([]);
+        setPreviews([]);
+      } else {
+        router.push("/services/dashboard");
+      }
     } catch (err: any) {
-      toast.error(err?.data?.message || "Submission failed");
+      console.error("Submission failed:", err);
+      toast.error(err?.data?.message || "Service creation failed");
     }
   };
+  
+
+
 
   return (
     <div className={styles.container}>
