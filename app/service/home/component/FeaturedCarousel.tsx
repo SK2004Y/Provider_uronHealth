@@ -82,7 +82,7 @@ const router= useRouter()
 
 
   const handleViewDetails = (service: any) => {
-    router.push(`/services/component/AllServices/${service.serviceType}/${service._id}`);
+    router.push(`/AllServices/viewservices/${service.serviceType}/${service._id}`);
   };
 
   const handleBookService = (service: any) => {

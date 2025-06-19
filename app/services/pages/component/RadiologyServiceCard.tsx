@@ -27,7 +27,7 @@ interface Props {
 export default function RadiologyServiceCard({ service, onBook }: Props) {
   const router = useRouter();
 
-  const { _id, serviceName, description, fee,homeServicePrice, image, location, isAvailable } =
+  const { _id, serviceName, description, fee,homeServicePrice, image, location, isAvailable,serviceType } =
     service;
 
   const fullAddress = location
@@ -81,7 +81,7 @@ export default function RadiologyServiceCard({ service, onBook }: Props) {
         {/* Actions */}
         <div className="mt-4 flex gap-2">
           <button
-            onClick={() => router.push(`/AllServices/Patient/${_id}/Radiology`)}
+            onClick={() => router.push(`/AllServices/viewservices/${serviceType}/${_id}`)}
             className="flex-1 px-4 py-2 border border-blue-500 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition"
           >
             View Details

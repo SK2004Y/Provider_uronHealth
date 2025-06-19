@@ -15,6 +15,10 @@ export const profileApi = apiSlice.injectEndpoints({
       }),
     }),
 
+
+
+    
+
     // getDoctors: builder.query<any[], void>({
     //   query: () => "/Alldoctors",
     // }),

@@ -119,6 +119,31 @@ export const profileApi = apiSlice.injectEndpoints({
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+//fetch details single via serviceType and serviceID
+getServicByTypeAndId:builder.query<{service:any},{serviceType:string;id:string}>({
+  query:({serviceType,id})=> `/services/view/${serviceType}/${id}`
+}),
+
+
+
+
+
+
+
+
     DoctorById: builder.query<any, string>({
       query: (id) => `/doctorService/${id}`,
     }),
@@ -150,4 +175,5 @@ export const {
   useFetchDoctorsQuery,
   useFetchRadiologyQuery,
   useFetchResortsQuery,
+  useGetServicByTypeAndIdQuery
 } = profileApi;

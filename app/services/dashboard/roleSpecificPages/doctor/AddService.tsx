@@ -12,6 +12,9 @@ import RadiologyServiceForm from "../radiology/AddService";
 import ClinicServiceForm from "../clinic/ClinicAddService";
 import ResortServiceForm from "../resort/AddServices";
 import TourOperatorServiceForm from "../touroperator/AddService";
+import PathlogyServiceForm from "../pathology/AddServices";
+import ProfessionalServiceForm from "../professional/AddService";
+import HospitalServiceForm from "../hospital/AddService";
 
 const DoctorAddServiceForm = () => {
   // For image preview
@@ -381,10 +384,20 @@ const DoctorAddServiceForm = () => {
     </div>
 
     <div>
+      <PathlogyServiceForm/>
+    </div>
+
+    <div>
       <ClinicServiceForm/>
     </div>
 
+<div>
+  <ProfessionalServiceForm />
+</div>
 
+<div>
+  <HospitalServiceForm/>
+</div>
 
 
     <div>

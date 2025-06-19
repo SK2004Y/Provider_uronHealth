@@ -5,7 +5,7 @@ import {
   useGetDoctorServiceByIdQuery,
   useDeleteDoctorServiceMutation,
   useToggleDoctorServiceFieldMutation,
-} from "./../../../redux/features/services/dprofile/ServiceApi";
+} from "../../../../redux/features/services/dprofile/ServiceApi";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import ToggleSwitch from "@/components/ui/ToggleSwitch"; // your custom switch
