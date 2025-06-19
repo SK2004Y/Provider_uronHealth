@@ -69,13 +69,18 @@ export const profileApi = apiSlice.injectEndpoints({
     }),
 
     // radiology services
+
+
     fetchRadiology: builder.query<
       any[],
-      { q?: string; lat?: number; lng?: number }
+      { q?: string; lat?: number; lng?: number, page?:number, limit?:number}
     >({
       // 2. Build the URL with query-string params
-      query: ({ q, lat, lng }) => {
+      query: ({ q, lat, lng,page,limit }) => {
         const params = new URLSearchParams();
+        if(page) params.append("page",page.toString());
+        if(limit) params.append("limit",limit.toString());
+
         if (q) params.append("q", q);
         if (lat != null && lng != null) {
           params.append("lat", lat.toString());
@@ -84,7 +89,7 @@ export const profileApi = apiSlice.injectEndpoints({
         return `/radiologyServices/p?${params.toString()}`;
       },
       // you can transformResponse here if you want to pluck out `data`
-      transformResponse: (raw: { data: any[] }) => raw.data,
+      // transformResponse: (raw: { data: any[] }) => raw.data,
     }),
 
 

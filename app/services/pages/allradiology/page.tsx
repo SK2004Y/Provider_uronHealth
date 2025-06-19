@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { useFetchRadiologyQuery } from "@/redux/features/patients/patientApi"; // <-- replace with your actual query
+import React, { useEffect, useState } from "react";
+import { useFetchRadiologyQuery } from "@/redux/features/patients/patientApi";
 import SearchAndFilterBar from "../component/SearchAndFilterBar";
-import RadiologyServiceCard from "../component/RadiologyServiceCard"; // <-- your custom card
+import RadiologyServiceCard from "../component/RadiologyServiceCard";
 import Loader from "../../../component/Loader/Loader";
+import Pagination from "@/app/utils/common/Pagination";
+import toast from "react-hot-toast";
 
 interface SearchCriteria {
   q?: string;
@@ -12,17 +14,38 @@ interface SearchCriteria {
   lng?: number;
 }
 
+// 🟩 Default Pagination Settings
+const DEFAULT_LIMIT = 6;
+
 export default function AllRadiologyPage() {
+  // 🔹 Filter Criteria
   const [criteria, setCriteria] = useState<SearchCriteria>({});
 
-  const {
-    data: services = [],
-    error,
-    isLoading,
-    isError,
-  } = useFetchRadiologyQuery(criteria); // <-- change this line to match your API
+  // 🔹 Pagination
+  const [page, setPage] = useState(1);
+  const limit = DEFAULT_LIMIT;
 
+  // 🔹 Fetch data from Redux Toolkit query with pagination and filters
+  const { data, error, isLoading, isError,isSuccess } = useFetchRadiologyQuery({
+    ...criteria,
+    page,
+    limit,
+  });
+
+
+
+
+ console.log(`issuccess`,isSuccess)
+  
+  // 🔹 Fallbacks
+  const services = data?.services || [];
+  const totalPages = data?.totalPages || 1;
+  console.log("Total Pages:", totalPages);
+  console.log(`data radiology`, services);
+  console.log(`data is radiology not services`,data)
+  // 🔹 Handle filter/search bar submit
   const handleSearch = (newC: any) => {
+    setPage(1); // Reset to page 1 on new search
     setCriteria({
       q: newC.query,
       lat: newC.latitude,
@@ -30,7 +53,10 @@ export default function AllRadiologyPage() {
     });
   };
 
+  // 🔹 Loading state
   if (isLoading) return <Loader />;
+
+  // 🔹 Error state
   if (isError)
     return (
       <div className="text-center text-red-600 pt-20">
@@ -41,21 +67,21 @@ export default function AllRadiologyPage() {
       </div>
     );
 
+  // 🔹 UI Render
   return (
-    <main className="sm:pt-20 bg-red-400 bg-gradient-to-b from-blue-50 via-white to-gray-100 ">
-      {/* Search Bar */}
+    <main className="sm:pt-20 bg-gradient-to-b from-blue-50 via-white to-gray-100 min-h-screen">
+      {/* 🔍 Search Bar */}
       <SearchAndFilterBar onSearch={handleSearch} />
 
-      {/* Header */}
+      {/* 🧾 Header */}
       <div className="text-center mb-8">
         <h2 className="text-3xl font-bold text-blue-800">Radiology Services</h2>
         <p className="text-sm text-gray-500 mt-2">
           Find the best imaging and diagnostic services near you
         </p>
-        
       </div>
 
-      {/* Service Cards */}
+      {/* 📦 Service Cards */}
       <section className="max-w-7xl mx-auto px-6 pb-12">
         {services.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -73,6 +99,13 @@ export default function AllRadiologyPage() {
           </p>
         )}
       </section>
+
+      {/* 🔢 Pagination */}
+      <Pagination
+        currentPage={page}
+        totalPages={totalPages}
+        onPageChange={(newPage) => setPage(newPage)}
+      />
     </main>
   );
 }
