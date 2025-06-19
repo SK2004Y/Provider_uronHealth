@@ -18,6 +18,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import Header from "./patient/component/Header";
 import { SocketProvider } from "./context/SocketContext";
+import LoadUserWrapper from "./utils/LoadUserWrapper";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -44,18 +45,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/company.png" />
+      </head>
       {/* dark mode logic in here  */}
       <body
         className={`${poppins.variable} ${josefin.variable} bg-white bg-no-repeat   duration-300 `}
       >
         <Providers>
           <SessionProvider>
-          <SocketProvider>
-  
+            <SocketProvider>
               <Custom>{children}</Custom>
-             <SpeedInsights/>
+              <SpeedInsights />
               <Toaster position="top-center" reverseOrder={false} />
-              </SocketProvider>
+            </SocketProvider>
           </SessionProvider>
         </Providers>
       </body>
@@ -64,28 +67,35 @@ export default function RootLayout({
 }
 
 const Custom: FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isLoading } = useLoadUserQuery({});
+  // const { isLoading } = useLoadUserQuery({});
 
   return (
+    // <>
+    //   {/* {isLoading ? (
+    //     <Loader />
+    //   ) : (
+    //     <>
+    //       {/* <Header
+    //         open={open}
+    //         setOpen={setOpen}
+    //         activeItem={activeItem}
+    //         setRoute={setRoute}
+    //         route={route}
+    //       /> */}
+
+    //       <Header />
+
+    //       {children}
+    //       <LoadUserWrapper />
+    //     </>
+    //   )} */}
+    // </>
+
     <>
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <>
-          {/* <Header
-            open={open}
-            setOpen={setOpen}
-            activeItem={activeItem}
-            setRoute={setRoute}
-            route={route}
-          /> */}
+      <Header />
 
-
-          <Header/>
-
-          {children}
-        </>
-      )}
+      {children}
+      <LoadUserWrapper />
     </>
   );
 };

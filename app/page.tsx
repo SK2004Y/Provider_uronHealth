@@ -13,9 +13,7 @@ const Page = () => {
 
   return (
     <div>
-      <head>
-        <link rel="icon" href="/company.png" />
-      </head>
+   
       <Heading
         // title in header
         title="UronHealth"

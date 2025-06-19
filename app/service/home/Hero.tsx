@@ -5,6 +5,17 @@ import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useAllServicesQuery } from "@/redux/features/patients/patientApi"; // ✅ Combined API for all roles
 import FeaturedCarousel from "./component/FeaturedCarousel"; // ✅ Reusable Carousel for each serviceType
+import dynamic from "next/dynamic";
+
+
+
+const LazyCarousel = dynamic(() => import("./component/FeaturedCarousel"), {
+  ssr: false,
+  loading: () => <div>Loading...</div>,
+});
+
+
+
 import Link from "next/link";
 
 interface Location {
@@ -219,20 +230,20 @@ export default function HomePage() {
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 max-w-6xl mx-auto">
               {categories.map((cat) => (
-                <Link href={cat.url } key={cat.title} >
-                <div
-                  key={cat.title}
-                  className="flex flex-col items-center bg-gray-100 p-4 rounded-lg hover:shadow transition"
-                >
-                  <Image
-                    src={cat.img}
-                    alt={cat.title}
-                    width={60}
-                    height={60}
-                  />
-                  <p className="mt-3 font-medium">{cat.title}</p>
-
-                </div>
+                <Link href={cat.url} key={cat.title}>
+                  <div
+                    key={cat.title}
+                    className="flex flex-col items-center bg-gray-100 p-4 rounded-lg hover:shadow transition"
+                  >
+                    <Image
+                      src={cat.img}
+                      alt={cat.title}
+                      width={60}
+                      height={60}
+                      priority
+                    />
+                    <p className="mt-3 font-medium">{cat.title}</p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -244,7 +255,7 @@ export default function HomePage() {
               <h3 className="text-xl font-semibold capitalize mb-4 text-center">
                 {type} Services
               </h3>
-              <FeaturedCarousel services={services} />
+              <LazyCarousel services={services} />
             </div>
           ))}
         </>
