@@ -1,32 +1,71 @@
-"use client"; //use because clients in app folder
-import React from "react"
-import Heading from "./utils/Heading";
+// "use client"; //use because clients in app folder
+// import React from "react"
+// import Heading from "./utils/Heading";
 
-import Hero from "./services/components/Hero/Hero";
-import ServicesSection from "./services/components/Hero/ServiceSection";
-
-
+// import Hero from "./services/components/Hero/Hero";
+// import ServicesSection from "./services/components/Hero/ServiceSection";
 
 
 
-const Page = () => {
 
 
-  return (
-    <div>
+// const Page = () => {
+
+
+//   return (
+//     <div>
    
-      <Heading
-        // title in header
-        title="UronHealth"
-        description="Elearning is a platform for students to learn and get help from teachers"
-        keywords="Programming ,MERN, Redux,Machine Learning"
-      />
+//       <Heading
+//         // title in header
+//         title="UronHealth"
+//         description="Elearning is a platform for students to learn and get help from teachers"
+//         keywords="Programming ,MERN, Redux,Machine Learning"
+//       />
 
 
-<Hero />
-    <ServicesSection/>
+// <Hero />
+//     <ServicesSection/>
 
       
+//     </div>
+//   );
+// };
+
+// export default Page;
+
+
+"use client";
+
+import React from "react";
+import Heading from "./utils/Heading";
+import Hero from "./services/components/Hero/Hero";
+import dynamic from "next/dynamic";
+
+// Lazy-load services section
+const ServicesSection = dynamic(
+  () => import("./services/components/Hero/ServiceSection"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="text-center py-6 text-gray-500">Loading services...</div>
+    ),
+  }
+);
+
+const Page = () => {
+  return (
+    <div>
+      <Heading
+        title="UronHealth"
+        description="UronHealth is a platform for discovering doctors, labs, pharmacies, and more."
+        keywords="Doctors, Labs, Health, Clinics, UronHealth"
+      />
+
+      {/* Fast FCP content */}
+      <Hero />
+
+      {/* Lazy load heavier services */}
+      <ServicesSection />
     </div>
   );
 };

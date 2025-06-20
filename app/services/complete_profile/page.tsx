@@ -36,7 +36,7 @@ const Page = () => {
   // if (isLoading) return <div>Loading...</div>;
   // if (isError) return <div>Something went wrong...</div>;
 
-  const role=localStorage.getItem("role")
+  const role=user?.role||localStorage.getItem("role")
 
   console.log(`user is  error`, role);
   console.log(user?.role,`user role check`);
