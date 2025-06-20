@@ -60,7 +60,9 @@ const Page = () => {
         description="UronHealth is a platform for discovering doctors, labs, pharmacies, and more."
         keywords="Doctors, Labs, Health, Clinics, UronHealth"
       />
-
+      <head>
+        <link rel="icon" href="/company.png" />
+      </head>
       {/* Fast FCP content */}
       <Hero />
 

@@ -31,7 +31,7 @@ const schema = Yup.object().shape({
 const SignUp: FC<Props> = ({ setRoute }) => {
   const [show, setShow] = useState(false);
   const [routes,setRoutes]=useState("SignUp");
-  const [register, { data, error, isSuccess }] = useRegisterMutation();
+  const [register, { data, error, isSuccess ,isLoading}] = useRegisterMutation();
 //   const searchParams = useSearchParams();
 //   const role = searchParams.get("role") || ""; // fetch role from query param
 const params = useParams();
@@ -163,7 +163,8 @@ const step=useSelector((state)=>state.onboarding.currentStep);
                 </div>
 
                 <button type="submit" className={styles.button}>
-                  Sign Up
+                  {isLoading?"sending..otp":"Sign Up"}
+                  
                 </button>
               </form>
 

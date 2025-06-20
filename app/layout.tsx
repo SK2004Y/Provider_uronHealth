@@ -105,6 +105,7 @@ import { useLoadUserQuery } from "@/redux/features/api/apiSlice";
 import Header from "./services/components/SeviceHeader";
 import dynamic from "next/dynamic";
 import { SocketProvider } from "@/app/context/SocketContext";
+import { useState } from "react";
 
 // Lazy load Footer
 const Footer = dynamic(() => import("./services/components/Hero/Footer"), {
@@ -151,15 +152,18 @@ export default function RootLayout({
 
 function LayoutWithUserCheck({ children }: { children: React.ReactNode }) {
   const { isLoading } = useLoadUserQuery({});
-
+  
+  const [open, setOpen] = useState(false);
+  const [activeItem] = useState(0);
+  const [route, setRoute] = useState("Login");
   return (
     <>
       <Header
-        open={false}
-        setOpen={() => {}}
-        activeItem={0}
-        setRoute={() => {}}
-        route="Login"
+        open={open}
+        setOpen={setOpen}
+        activeItem={activeItem}
+        setRoute={setRoute}
+        route={route}
       />
       {children}
       {!isLoading && <Footer />}
