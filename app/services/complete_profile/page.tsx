@@ -17,7 +17,7 @@ import MedicineShopProfile from "./component/MedicineProfile";
 // ... other imports
 
 const Page = () => {
-  const user = useSelector((state: any) => state.auth.user);
+  const user = useSelector((state: store) => state.auth.user);
   const router = useRouter();
 
 
@@ -36,7 +36,7 @@ const Page = () => {
   // if (isLoading) return <div>Loading...</div>;
   // if (isError) return <div>Something went wrong...</div>;
 
-  const role=user?.role||localStorage.getItem("role")
+  const role=user?.role;
 
   console.log(`user is  error`, role);
   console.log(user?.role,`user role check`);

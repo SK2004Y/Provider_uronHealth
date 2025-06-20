@@ -52,7 +52,7 @@ console.log(`user register data serviceheader `,user)
         localStorage.removeItem("token");
         localStorage.clear();
         // Optionally redirect or show a message after logout
-        router.push("/services");
+        router.push("/");
       } catch (err) {
         console.error("Failed to logout:", err);
       } finally {
@@ -60,14 +60,14 @@ console.log(`user register data serviceheader `,user)
         // ✅ Purge redux-persist storage
         persistor.purge().then(() => {
           console.log("Redux state purged.");
-          router.push("/services");
+          router.push("/");
         });
         localStorage.removeItem("token"); // or whatever token key you're using
         localStorage.clear();
         sessionStorage.clear(); // optional
         // Optional: reset Redux store
         // dispatch(resetAuth()); // if you have such a slice action
-        router.push("/services"); // or login page
+        router.push("/"); // or login page
       }
 
       };
