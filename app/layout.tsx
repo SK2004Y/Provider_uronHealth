@@ -1,25 +1,25 @@
 "use client";
 // import type { Metadata } from "next";
 // import { Inter } from "next/font/google";
-import "./globals.css";
+// import "../../../app/globals.css";
+
+import "../app/globals.css";
 
 //import font family
 import { Poppins } from "next/font/google";
 import { Josefin_Sans } from "next/font/google";
-import { usePathname } from "next/navigation";
 
 import { Toaster } from "react-hot-toast";
 import Providers from "./Provider";
 import { SessionProvider } from "next-auth/react";
-import React, { FC } from "react";
+import React, { FC, useState } from "react";
 import { useLoadUserQuery } from "@/redux/features/api/apiSlice";
 import Loader from "./component/Loader/Loader";
-// import Header from "./services/components/SeviceHeader"
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import Header from "./services/components/SeviceHeader";
+// import ServiceDashboard from "./pages/ServiceDashboard";
+import Footer from "./services/components/Hero/Footer";
+import { SocketProvider } from "@/app/context/SocketContext";
 
-import Header from "./patient/component/Header";
-import { SocketProvider } from "./context/SocketContext";
-import LoadUserWrapper from "./utils/LoadUserWrapper";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -46,18 +46,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/company.png" />
-      </head>
       {/* dark mode logic in here  */}
       <body
-        className={`${poppins.variable} ${josefin.variable} bg-white bg-no-repeat   duration-300 `}
+        className={`${poppins.variable} ${josefin.variable} !bg-white bg-no-repeat dark:bg-gradient-to-b  duration-300 custom-scrollbar  overflow-auto bg-blue-10`}
       >
         <Providers>
           <SessionProvider>
             <SocketProvider>
               <Custom>{children}</Custom>
-              <SpeedInsights />
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
           </SessionProvider>
@@ -68,38 +64,28 @@ export default function RootLayout({
 }
 
 const Custom: FC<{ children: React.ReactNode }> = ({ children }) => {
-  // const { isLoading } = useLoadUserQuery({});
-
-  const pathname = usePathname();
-  // Don't show global header in /hospital route
-  const showRootHeader = !pathname.startsWith("/Appollo");
+  const { isLoading } = useLoadUserQuery({});
+  const [open, setOpen] = useState(false);
+  const [activeItem] = useState(0);
+  const [route, setRoute] = useState("Login");
   return (
-    // <>
-    //   {/* {isLoading ? (
-    //     <Loader />
-    //   ) : (
-    //     <>
-    //       {/* <Header
-    //         open={open}
-    //         setOpen={setOpen}
-    //         activeItem={activeItem}
-    //         setRoute={setRoute}
-    //         route={route}
-    //       /> */}
-
-    //       <Header />
-
-    //       {children}
-    //       <LoadUserWrapper />
-    //     </>
-    //   )} */}
-    // </>
-
     <>
-      {showRootHeader && <Header />}
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <>
+          <Header
+            open={open}
+            setOpen={setOpen}
+            activeItem={activeItem}
+            setRoute={setRoute}
+            route={route}
+          />
 
-      {children}
-      <LoadUserWrapper />
+          {children}
+          <Footer />
+        </>
+      )}
     </>
   );
 };

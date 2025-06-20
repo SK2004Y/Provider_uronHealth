@@ -40,11 +40,7 @@ export default function Footer() {
                 Appollo
               </Link>
             </li>
-            <li>
-              <Link href="/services" className="hover:text-blue-500 transition">
-                Services
-              </Link>
-            </li>
+           
             <li>
               <Link
                 href="/patient/component/about"

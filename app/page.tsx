@@ -2,8 +2,9 @@
 import React from "react"
 import Heading from "./utils/Heading";
 
-import HomePage from "./service/home/Hero";
-import Footer from "./service/home/Footer";
+import Hero from "./services/components/Hero/Hero";
+import ServicesSection from "./services/components/Hero/ServiceSection";
+
 
 
 
@@ -21,9 +22,11 @@ const Page = () => {
         keywords="Programming ,MERN, Redux,Machine Learning"
       />
 
-      <HomePage />
 
-      <Footer />
+<Hero />
+    <ServicesSection/>
+
+      
     </div>
   );
 };

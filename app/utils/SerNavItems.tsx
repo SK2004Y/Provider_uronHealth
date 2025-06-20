@@ -5,7 +5,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 
 export const NavItemsData = [
-  { name: "Home", url: "/services" },
+  { name: "Home", url: "/" },
   { name: "AddServices", url: "/services/component/addservices" },
   { name: "About", url: "/services/component/about" },
   { name: "Policy", url: "/services/component/policy" },
