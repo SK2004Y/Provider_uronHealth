@@ -11,7 +11,7 @@ interface Props {
         <div className='mt-50'>
         Test Filter Page   
 
-        <AppoloHeader/>
+
         </div>
     )
 }
