@@ -11,7 +11,7 @@ import ResortServiceDetails from "../../component/ResortServiceDetails";
 import ClinicServiceDetails from "../../component/ClinicServiceDetails";
 import HospitalServiceDetails from "../../component/HospitalServiceCard";
 import ProfessionalServiceDetails from "../../component/ProfessionalServices";
-import PathlogyServiceForm from "@/app/services/dashboard/roleSpecificPages/pathology/AddServices";
+import PathologyServiceDetails from "../../component/PathologyService";
 
 
 
@@ -56,10 +56,12 @@ import PathlogyServiceForm from "@/app/services/dashboard/roleSpecificPages/path
           <ProfessionalServiceDetails service={data.service} />
         )}
         {serviceType === "pathology" && (
-          <PathlogyServiceForm service={data.service} />
+          <PathologyServiceDetails service={data.service} />
         )}
+    
       </div>
     );
 }
 
 export default Page;
+

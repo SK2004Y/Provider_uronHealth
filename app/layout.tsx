@@ -6,6 +6,7 @@ import "./globals.css";
 //import font family
 import { Poppins } from "next/font/google";
 import { Josefin_Sans } from "next/font/google";
+import { usePathname } from "next/navigation";
 
 import { Toaster } from "react-hot-toast";
 import Providers from "./Provider";
@@ -69,6 +70,9 @@ export default function RootLayout({
 const Custom: FC<{ children: React.ReactNode }> = ({ children }) => {
   // const { isLoading } = useLoadUserQuery({});
 
+  const pathname = usePathname();
+  // Don't show global header in /hospital route
+  const showRootHeader = !pathname.startsWith("/Appollo");
   return (
     // <>
     //   {/* {isLoading ? (
@@ -92,7 +96,7 @@ const Custom: FC<{ children: React.ReactNode }> = ({ children }) => {
     // </>
 
     <>
-      <Header />
+      {showRootHeader && <Header />}
 
       {children}
       <LoadUserWrapper />

@@ -34,18 +34,30 @@ export default function Footer() {
                 Home
               </Link>
             </li>
+
+            <li>
+              <Link href="/Appollo" className="hover:text-blue-500 transition">
+                Appollo
+              </Link>
+            </li>
             <li>
               <Link href="/services" className="hover:text-blue-500 transition">
                 Services
               </Link>
             </li>
             <li>
-              <Link href="/patient/component/about" className="hover:text-blue-500 transition">
+              <Link
+                href="/patient/component/about"
+                className="hover:text-blue-500 transition"
+              >
                 About Us
               </Link>
             </li>
             <li>
-              <Link href="/service/contact" className="hover:text-blue-500 transition">
+              <Link
+                href="/service/contact"
+                className="hover:text-blue-500 transition"
+              >
                 Contact
               </Link>
             </li>
