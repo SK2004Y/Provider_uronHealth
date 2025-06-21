@@ -1,288 +1,368 @@
+
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useFormik } from "formik";
+import React, { useState } from "react";
+import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
-import { FaUpload, FaEdit } from "react-icons/fa";
-import { useSelector } from "react-redux";
-import {store} from "../../../../../redux/store"
-import { useCreateAmbulanceServiceMutation } from "../../../../../redux/features/services/ambulance/serviceApi";
+import Modal from "react-modal";
+import styles from "../../../../styles/Service.styles";
+import {
+  useSendotpMutation,
+  useVerifyotpMutation,
+  useAmbulanceServiceMutation,
+} from "@/redux/features/services/ambulance/serviceApi";
+import toast from "react-hot-toast";
+import { CheckCircle2 } from "lucide-react";
 
-const DoctorAddServiceForm = () => {
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [editMode, setEditMode] = useState(true);
-  const [discountAmount, setDiscountAmount] = useState<number | null>(null);
-  const [showAddMore, setShowAddMore] = useState(true);
-const [createAmbulanceService, { isLoading, isError }] = useCreateAmbulanceServiceMutation();
-const user = useSelector((state: store) => state.auth.user);
-const formik = useFormik({
-  initialValues: {
-    userId: user?._id,
-    serviceName: "",
-    description: "",
-    fee: "",
-    estimatedPrice: "",
-    mode: "",
-    duration: "",
-    customDoctorType: "",
-    availability: "",
-    image: null as File | null,
+const customStyles = {
+  content: {
+    top: "50%",
+    left: "50%",
+    right: "auto",
+    bottom: "auto",
+    marginRight: "-50%",
+    transform: "translate(-50%, -50%)",
   },
-  validationSchema: Yup.object({
-    serviceName: Yup.string().required("Service Name is required"),
-    description: Yup.string().required("Description is required"),
-    fee: Yup.number()
-      .typeError("Fee must be a number")
-      .required("Fee is required"),
-    estimatedPrice: Yup.number()
-      .typeError("Estimated price must be a number")
-      .required("Estimated price is required"),
-    duration: Yup.string().required("Duration is required"),
-    customDoctorType: Yup.string().when("duration", {
-      is: "custom",
-      then: (schema) =>
-        schema.required("Doctor Type is required for custom duration"),
-    }),
-    availability: Yup.string().required("Availability is required"),
-    image: Yup.mixed().nullable(),
+};
+
+
+
+
+const initialValues = {
+  type: "",
+  subType: "",
+  registrationNumber: "",
+  insuranceFrom: "",
+  insuranceTo: "",
+  declarationAccepted: false,
+  declarationDate: "",
+  declarationPlace: "",
+  mobile: "",
+  otp: "",
+  isOtpSent: false,
+};
+
+const validationSchema = Yup.object({
+  type: Yup.string().required("Vehicle type is required"),
+  subType: Yup.string().required("Please select a vehicle category"),
+  registrationNumber: Yup.string().required("Registration number required"),
+  insuranceFrom: Yup.date().required("Insurance start date required"),
+  insuranceTo: Yup.date()
+    .required("Insurance end date required")
+    .min(Yup.ref("insuranceFrom"), "End date must be after start date"),
+  declarationAccepted: Yup.boolean().oneOf([true], "Declaration is required"),
+  declarationDate: Yup.date().required("Declaration date required"),
+  declarationPlace: Yup.string().required("Place is required"),
+  mobile: Yup.string()
+    .matches(/^[6-9]\d{9}$/, "Enter valid 10 digit mobile number")
+    .required("Mobile number required"),
+  otp: Yup.string().when("isOtpSent", (isOtpSent, schema) => {
+    return isOtpSent ? schema.required("OTP required") : schema.notRequired();
   }),
-  onSubmit: async (values) => {
-  try {
-    const formData = new FormData();
-    formData.append("userId", values.userId);
-    formData.append("serviceName", values.serviceName);
-    formData.append("description", values.description);
-    formData.append("fee", values.fee.toString());
-    formData.append("estimatedPrice", values.estimatedPrice.toString());
-    formData.append("mode", values.mode);
-    formData.append("duration", values.duration);
-    formData.append("customDoctorType", values.customDoctorType);
-    formData.append("availability", values.availability);
-    if (values.image) {
-      formData.append("image", values.image);
-    }
-
-    const res = await createAmbulanceService(formData).unwrap();
-    console.log("response", res);
-    alert("Service submitted successfully!");
-    setEditMode(false);
-  } catch (error) {
-    console.error("Error submitting service:", error);
-    alert("Failed to submit service.");
-  }
-}
-
+  isOtpSent: Yup.boolean(),
 });
 
-  useEffect(() => {
-    const fee = parseFloat(formik.values.fee);
-    const est = parseFloat(formik.values.estimatedPrice);
-    if (!isNaN(fee) && !isNaN(est) && est > fee) {
-      const discount = est - fee;
-      setDiscountAmount(discount);
-    } else {
-      setDiscountAmount(null);
-    }
-  }, [formik.values.fee, formik.values.estimatedPrice]);
+const AmbulanceVehicleForm = () => {
+  const [otpModalOpen, setOtpModalOpen] = useState(false);
+  const [isOtpSent, setIsOtpSent] = useState(false);
+  const [otpVerified, setOtpVerified] = useState(false);
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.currentTarget.files?.[0];
-    if (file) {
-      formik.setFieldValue("image", file);
-      const reader = new FileReader();
-      reader.onloadend = () => setImagePreview(reader.result as string);
-      reader.readAsDataURL(file);
+  const [sendotp] = useSendotpMutation();
+  const [verifyotp] = useVerifyotpMutation();
+  const [ambulanceService, { isLoading: ambLoading }] =
+    useAmbulanceServiceMutation();
+
+  const handleSendOTP = async (mobile, setFieldValue) => {
+    if (!mobile.match(/^[6-9]\d{9}$/)) {
+      alert("Enter valid mobile first.");
+      return;
+    }
+
+    try {
+      const res = await sendotp({ mobile }).unwrap();
+      toast.success(res.message || "OTP sent successfully!");
+      setOtpModalOpen(true);
+      setIsOtpSent(true);
+      setFieldValue("isOtpSent", true);
+    } catch (err) {
+      const message = err?.data?.message || "Failed to send OTP";
+      toast.error(message);
+    }
+  };
+
+  const handleVerifyOtp = async (values) => {
+    try {
+      const res = await verifyotp({
+        mobile: values.mobile,
+        otp: values.otp,
+      }).unwrap();
+      toast.success(res.message || "OTP verified successfully");
+      setOtpVerified(true);
+      setOtpModalOpen(false);
+    } catch (err) {
+      const message = err?.data?.message || "OTP verification failed";
+      toast.error(message);
+    }
+  };
+
+  const handleSubmit = async (values) => {
+    console.log("🚀 Submit called with values:", values);
+    if (!otpVerified) {
+      toast.error("Please verify OTP before submitting");
+      return;
+    }
+
+    try {
+      const response = await ambulanceService(values).unwrap();
+      toast.success(
+        response.message || "Ambulance Vehicle Added Successfully!"
+      );
+      setOtpVerified(false);
+      setIsOtpSent(false);
+    } catch (err) {
+      const errorMsg = err?.data?.message || "Failed to add ambulance vehicle";
+      toast.error(errorMsg);
     }
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex flex-col sm:flex-col md:flex-row gap-6 md:gap-8">
-        {/* Form Section */}
-        <div className="w-full md:w-1/2 bg-white p-6 shadow-lg rounded-xl">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-blue-700">
-              Ambulance Service Form
-            </h2>
-            {!editMode && (
-              <button
-                onClick={() => setEditMode(true)}
-                className="text-gray-500 hover:text-blue-600 transition"
-              >
-                <FaEdit />
-              </button>
-            )}
-          </div>
-
-          <form onSubmit={formik.handleSubmit} className="space-y-4">
-            {/* Service Name */}
-            <input
-              disabled={!editMode}
-              type="text"
-              name="serviceName"
-              placeholder="Service Name"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.serviceName}
-              className="w-full border px-4 py-2 rounded"
-            />
-
-            {/* Description */}
-            <textarea
-              disabled={!editMode}
-              name="description"
-              placeholder="Service Description"
-              rows={3}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.description}
-              className="w-full border px-4 py-2 rounded"
-            />
-
-            {/* Fee & Estimate */}
-            <div className="flex gap-4">
-              <input
-                disabled={!editMode}
-                type="text"
-                name="fee"
-                placeholder="Fee (₹)"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.fee}
-                className="w-full border px-4 py-2 rounded"
-              />
-              <input
-                disabled={!editMode}
-                type="text"
-                name="estimatedPrice"
-                placeholder="Estimated Price (₹)"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.estimatedPrice}
-                className="w-full border px-4 py-2 rounded"
+    <div className={styles.container}>
+      <h2 className="text-2xl font-bold text-center">Add Ambulance Vehicle</h2>
+      <Formik
+        initialValues={initialValues}
+        validationSchema={validationSchema}
+        onSubmit={handleSubmit}
+      >
+        {({ values, setFieldValue }) => (
+          <Form className="space-y-4">
+            <div>
+              <label className={styles.label}>Select Type</label>
+              <div className="flex gap-4 mt-2 ">
+                <label className="flex items-center gap-1">
+                  <Field type="radio" name="type" value="ambulance" /> Ambulance
+                </label>
+                <label className="flex items-center gap-1">
+                  <Field type="radio" name="type" value="non-ambulance" />
+                  Non-Ambulance
+                </label>
+              </div>
+              <ErrorMessage
+                name="type"
+                component="div"
+                className="text-red-500 text-xs"
               />
             </div>
 
-            {/* Duration */}
-            <select
-              disabled={!editMode}
-              name="duration"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.duration}
-              className="w-full border px-4 py-2 rounded"
-            >
-              <option value="">Select Duration</option>
-              <option value="15">15 Minutes</option>
-              <option value="30">30 Minutes</option>
-              <option value="45">45 Minutes</option>
-              <option value="custom">Custom</option>
-            </select>
-
-            {/* Custom Doctor Type */}
-            {formik.values.duration === "custom" && (
-              <input
-                disabled={!editMode}
-                type="text"
-                name="customDoctorType"
-                placeholder="Doctor Type"
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.customDoctorType}
-                className="w-full border px-4 py-2 rounded"
-              />
-            )}
-
-            {/* Availability */}
-            <select
-              disabled={!editMode}
-              name="availability"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.availability}
-              className="w-full border px-4 py-2 rounded"
-            >
-              <option value="">Select Availability</option>
-              <option value="weekdays">Weekdays</option>
-              <option value="weekends">Weekends</option>
-              <option value="both">Both</option>
-            </select>
-
-            {/* Image Upload */}
-            <div className="flex items-center gap-4">
-              <input
-                disabled={!editMode}
-                type="file"
-                accept="image/*"
-                onChange={handleImageChange}
-                className="border p-2 rounded"
-              />
-              {imagePreview && (
-                <img
-                  src={imagePreview}
-                  alt="Preview"
-                  className="w-14 h-14 object-cover rounded shadow"
+            {values.type && (
+              <div>
+                <label className={`block  mb-1 ${styles.label}`}>
+                  Select Sub Category
+                </label>
+                <Field
+                  as="select"
+                  name="subType"
+                  className="w-full border px-3 py-2 rounded"
+                >
+                  <option value="">-- Select --</option>
+                  {values.type === "ambulance" ? (
+                    <>
+                      <option value="Category A">Category A Patient</option>
+                      <option value="with ac">With AC</option>
+                      <option value="without ac">Without AC</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="hatchback ac">Hatchback (AC)</option>
+                      <option value="hatchback non-ac">
+                        Hatchback (Non-AC)
+                      </option>
+                    </>
+                  )}
+                </Field>
+                <ErrorMessage
+                  name="subType"
+                  component="div"
+                  className="text-red-500 text-xs"
                 />
-              )}
+              </div>
+            )}
+
+            <div>
+              <label className={`block mb-1 ${styles.label}`}>
+                Vehicle Registration Number
+              </label>
+              <Field
+                name="registrationNumber"
+                placeholder="e.g. BR01AB1234"
+                className="w-full border px-3 py-2 rounded"
+              />
+              <ErrorMessage
+                name="registrationNumber"
+                component="div"
+                className="text-red-500 text-xs"
+              />
             </div>
 
-            {editMode && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className={`block mb-1 ${styles.label}`}>
+                  Insurance Valid From
+                </label>
+                <Field
+                  type="date"
+                  name="insuranceFrom"
+                  className="w-full border px-3 py-2 rounded"
+                />
+                <ErrorMessage
+                  name="insuranceFrom"
+                  component="div"
+                  className="text-red-500 text-xs"
+                />
+              </div>
+              <div>
+                <label className={`block mb-1 ${styles.label}`}>
+                  Insurance Valid To
+                </label>
+                <Field
+                  type="date"
+                  name="insuranceTo"
+                  className="w-full border px-3 py-2 rounded"
+                />
+                <ErrorMessage
+                  name="insuranceTo"
+                  component="div"
+                  className="text-red-500 text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="bg-gray-50 p-4 rounded border space-y-2">
+              <label className={`block mb-1 ${styles.label}`}>
+                Self Declaration
+              </label>
+              <p className="text-gray-600 text-sm">
+                I hereby declare that I or the driver of the above vehicle is
+                competent enough and will follow the safety and emergency rules
+                set by the authority.
+              </p>
+              <label className="flex items-center gap-2 mt-2">
+                <Field type="checkbox" name="declarationAccepted" />I agree
+              </label>
+              <ErrorMessage
+                name="declarationAccepted"
+                component="div"
+                className="text-red-500 text-xs"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                <div>
+                  <label className={`block mb-1 ${styles.label}`}>Date</label>
+                  <Field
+                    type="date"
+                    name="declarationDate"
+                    className="w-full border px-3 py-2 rounded"
+                  />
+                  <ErrorMessage
+                    name="declarationDate"
+                    component="div"
+                    className="text-red-500 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className={`block mb-1 ${styles.label}`}>Place</label>
+                  <Field
+                    name="declarationPlace"
+                    className="w-full border px-3 py-2 rounded"
+                  />
+                  <ErrorMessage
+                    name="declarationPlace"
+                    component="div"
+                    className="text-red-500 text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile & OTP */}
+            <div className="space-y-2">
+              <label className={`block mb-1 ${styles.label}`}>
+                Mobile Number
+              </label>
+              <div className="flex gap-2 items-center">
+                <Field
+                  name="mobile"
+                  className="flex-1 border px-3 py-2 rounded"
+                  placeholder="Enter mobile number"
+                  disabled={otpVerified}
+                />
+                {otpVerified ? (
+                  <div className="text-green-600 flex items-center gap-1">
+                    <CheckCircle2 size={20} />
+                    <span className="text-sm">Verified</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="bg-blue-500 text-white px-3 py-2 rounded"
+                    onClick={() => handleSendOTP(values.mobile, setFieldValue)}
+                  >
+                    Send OTP
+                  </button>
+                )}
+              </div>
+              <ErrorMessage
+                name="mobile"
+                component="div"
+                className="text-red-500 text-xs"
+              />
+            </div>
+
+            {/* OTP Modal  */}
+            <Modal
+              isOpen={otpModalOpen}
+              onRequestClose={() => setOtpModalOpen(false)}
+              style={customStyles}
+              contentLabel="OTP Modal"
+              ariaHideApp={false}
+            >
+              <h2 className="text-xl font-bold mb-4">Enter OTP</h2>
+              <Field
+                name="otp"
+                placeholder="Enter 6-digit OTP"
+                className="border px-4 py-2 rounded w-full"
+              />
+              <ErrorMessage
+                name="otp"
+                component="div"
+                className="text-red-500 text-xs mt-1"
+              />
+              <div className="flex justify-end mt-4">
+                <button
+                  type="button"
+                  className="bg-green-600 text-white px-4 py-2 rounded"
+                  onClick={() => handleVerifyOtp(values)}
+                >
+                  Verify OTP
+                </button>
+              </div>
+            </Modal>
+
+            <div className="text-center pt-4">
               <button
                 type="submit"
-                className="bg-blue-600 text-white w-full py-2 rounded hover:bg-blue-700"
+                disabled={ambLoading}
+                className={`bg-green-500 text-white px-6 py-3 rounded hover:bg-green-600 ${
+                  ambLoading ? "opacity-50 cursor-not-allowed" : ""
+                }`}
               >
-                Submit Service
+                {ambLoading ? "Submitting..." : "Add Vehicle"}
               </button>
-            )}
-
-           
-          </form>
-        </div>
-
-        {/* Service Card Preview */}
-        <div className="w-full md:w-1/2 bg-white p-6 shadow-xl rounded-xl flex flex-col items-center justify-center text-center">
-          {imagePreview && (
-            <img
-              src={imagePreview}
-              alt="Service"
-              className="w-full max-w-sm h-40 object-cover rounded-lg mb-4 shadow-md"
-            />
-          )}
-          <h3 className="text-lg font-bold text-gray-700 mb-1">
-            {formik.values.serviceName || "Service Name"}
-          </h3>
-          <p className="text-sm text-gray-500 mb-3">
-            {formik.values.description || "Description..."}
-          </p>
-          <div className="text-gray-600">
-            <p>
-              <strong>Fee:</strong> ₹{formik.values.fee || "0"}
-            </p>
-            <p>
-              <strong>Estimated:</strong> ₹{formik.values.estimatedPrice || "0"}
-            </p>
-            {discountAmount !== null && (
-              <p className="text-green-600 font-semibold">
-                You save: ₹{discountAmount.toFixed(2)}
-              </p>
-            )}
-          </div>
-          <p className="text-sm mt-2 text-gray-500">
-            <strong>Duration:</strong> {formik.values.duration || "-"}{" "}
-            {formik.values.customDoctorType &&
-              `(${formik.values.customDoctorType})`}
-          </p>
-          <p className="text-sm text-gray-500">
-            <strong>Availability:</strong> {formik.values.availability || "-"}
-          </p>
-        </div>
-      </div>
+            </div>
+          </Form>
+        )}
+      </Formik>
     </div>
   );
 };
 
-export default DoctorAddServiceForm;
-function createDoctorService(values: { userId: any; serviceName: string; description: string; fee: string; estimatedPrice: string; mode: string; duration: string; customDoctorType: string; availability: string; image: File | null; }) {
-  throw new Error("Function not implemented.");
-}
-
+export default AmbulanceVehicleForm;

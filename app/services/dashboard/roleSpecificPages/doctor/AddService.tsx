@@ -16,6 +16,8 @@ import PathlogyServiceForm from "../pathology/AddServices";
 import ProfessionalServiceForm from "../professional/AddService";
 import HospitalServiceForm from "../hospital/AddService";
 
+import AmbulanceVehicleForm from "../ambulance/AddService";
+
 const DoctorAddServiceForm = () => {
   // For image preview
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -407,6 +409,9 @@ const DoctorAddServiceForm = () => {
 
     <div>
       <TourOperatorServiceForm/>
+    </div>
+    <div>
+      <AmbulanceVehicleForm/>
     </div>
     </>
  
