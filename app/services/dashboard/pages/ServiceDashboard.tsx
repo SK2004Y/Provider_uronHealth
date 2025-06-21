@@ -61,6 +61,7 @@ const radiologyMenu = [
   { name: "DashboardKpi", label: "Dashboard KPI" },
   { name: "Notifications", label: "Notifications" },
   { name: "Payment", label: "Payment Details" },
+  { name: "AddService", icon: <FaPlus />, label: "Services" },
 ];
 
 const ServiceDashboard = () => {

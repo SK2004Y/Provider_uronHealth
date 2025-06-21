@@ -18,6 +18,9 @@ import toast from "react-hot-toast";
 import AddService from "./AddService"
 import { ArrowLeft } from "lucide-react";
 import { SlidersHorizontal } from "lucide-react";
+import { store } from "@/redux/store";
+import { useSelector } from "react-redux";
+import { useFetchAllservicesQuery } from "@/redux/features/services/dashboard/serviceApi";
 
 import Loader from "../../../../component/Loader/Loader"
 // Simple AddService component placeholder
@@ -43,6 +46,7 @@ const AddServices = ({ onCancel }: { onCancel: () => void }) => {
   );
 };
 
+
 const ServicesPage = () => {
   const router = useRouter();
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
@@ -56,18 +60,25 @@ const ServicesPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("createdAt");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
-  
+  const user = useSelector((state: store) => state.auth.user);
 
+
+  const userId=user?._id;
+  const serviceType=user?.role;
+
+  console.log(`userid ${userId} and role Is ${serviceType}`);
   // Fetch services with page, search, and sort parameters
   // Adjust your API hook to accept these params if not already
   const { data, isError, isLoading, isFetching, refetch } =
-    useGetAllDoctorServicesQuery(
+    useFetchAllservicesQuery(
       {
+        userId,
+        serviceType,
         page,
         search: searchTerm,
         sortBy,
         order: sortOrder,
-      }, // optional
+      },
 
       {
         refetchOnMountOrArgChange: true,

@@ -20,6 +20,7 @@ const CATEGORIES = [
 ];
 const MODES = [
   { value: "Online", label: "Online" },
+  { value: "Offline", label: "Offline" },
   { value: "Inhome", label: "Inhome" },
   { value: "Hybrid", label: "Hybrid" },
   { value: "e_clinic", label: "e-clinic" },
@@ -92,8 +93,7 @@ const ProfessionalServiceForm = () => {
     modes: [],
     serviceName: "",
     description: "",
-    estimatedPrice: "",
-    // offlinePrice: "",
+    offlineServicePrice: "",
     onlinePrice: "",
     homeServicePrice: "",
     hybridServicePrice: "",
@@ -114,7 +114,6 @@ const ProfessionalServiceForm = () => {
     modes: Yup.array().min(1, "Select at least one mode"),
     serviceName: Yup.string().required("Service name required"),
     description: Yup.string().required("Description required"),
-    estimatedPrice: Yup.string(),
     homeServicePrice: Yup.number().when("modes", {
       is: (m: string[]) => m.includes("Inhome"),
       then: (s) => s.required().min(1),
@@ -131,10 +130,10 @@ const ProfessionalServiceForm = () => {
       is: (m: string[]) => m.includes("Online"),
       then: (s) => s.required().min(0),
     }),
-    // offlinePrice: Yup.number().when("modes", {
-    //   is: (m: string[]) => m.includes("Online"),
-    //   then: (s) => s.required().min(0),
-    // }),
+     offlineServicePrice: Yup.number().when("modes", {
+         is: (m: string[]) => m.includes("Offline"),
+         then: (s) => s.required().min(0),
+       }),
   });
 
   //handle submit
@@ -155,8 +154,10 @@ const ProfessionalServiceForm = () => {
     formData.append("serviceName", values.serviceName);
     formData.append("description", values.description);
     formData.append("onlinePrice", values.onlinePrice?.toString() || "0");
-    formData.append("estimatedPrice", values.estimatedPrice?.toString() || "0");
-    formData.append("offlinePrice", values.offlinePrice?.toString() || "0");
+    formData.append(
+      "offlineServicePrice",
+      values.offlineServicePrice?.toString() || "0"
+    );
     formData.append(
       "homeServicePrice",
       values.homeServicePrice?.toString() || "0"
@@ -359,7 +360,28 @@ const ProfessionalServiceForm = () => {
                 />
               </div>
             )}
+
+
+             {/* OfflineservicePrice clinic Service Price if inhome selected */}
+                        {values.modes.includes("Offline") && (
+                          <div>
+                            <label className="block text-sm font-semibold text-gray-700">
+                              Offline Service Price
+                            </label>
+                            <Field
+                              name="offlineServicePrice"
+                              type="number"
+                              className="w-full border px-3 py-2 rounded focus:ring focus:ring-blue-300"
+                            />
+                            <ErrorMessage
+                              name="offlineServicePrice"
+                              component="div"
+                              className="text-red-500 text-sm mt-1"
+                            />
+                          </div>
+                        )}
             {/* Conditional price fields... same pattern using styles.input and ErrorMessage */}
+
 
             {/* Image Upload Card */}
             <div className={styles.fullWidth}>

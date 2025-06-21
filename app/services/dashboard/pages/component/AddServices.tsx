@@ -24,7 +24,11 @@ const AddService = () => {
       return <DiagnosisAddServiceForm/>;
     
       case "radiology":
-        return <RadiologyAddServiceForm/>
+        return (
+          <>
+            <ServicesPage />{" "}
+          </>
+        );
     default:
       return <p>No notifications available for your role.</p>;
   }

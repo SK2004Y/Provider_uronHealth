@@ -117,6 +117,9 @@ const ResortServiceForm = () => {
   const initialValues = {
     userId: user?._id || "",
     category: "",
+    roomTypes: [],
+    acRoomPrice: "",
+    nonAcRoomPrice: "",
     serviceName: "",
     description: "",
     price: "",
@@ -134,6 +137,20 @@ const ResortServiceForm = () => {
   // Validation
   const validationSchema = Yup.object({
     category: Yup.string().required("Select a category"),
+     roomTypes: Yup.array().when("category", {
+          is: "Room",
+          then: (schema) => schema.min(1, "Select at least one room type"),
+        }),
+        acRoomPrice: Yup.number().when(["category", "roomTypes"], {
+          is: (cat: string, types: string[]) =>
+            cat === "Room" && types.includes("AC Room"),
+          then: (schema) => schema.required("AC room price is required").min(1),
+        }),
+        nonAcRoomPrice: Yup.number().when(["category", "roomTypes"], {
+          is: (cat: string, types: string[]) =>
+            cat === "Room" && types.includes("Non-AC Room"),
+          then: (schema) => schema.required("Non-AC room price is required").min(1),
+        }),
     serviceName: Yup.string().required("Required"),
     description: Yup.string().required("Required"),
     price: Yup.number().required("Required").min(0),
@@ -146,6 +163,12 @@ const ResortServiceForm = () => {
   ) => {
     const formData = new FormData();
     formData.append("category", values.category);
+    values.roomTypes.forEach((type, i) =>
+      formData.append(`roomTypes[${i}]`, type)
+    );
+
+    formData.append("acRoomPrice", values.acRoomPrice?.toString() || "0");
+    formData.append("nonAcRoomPrice", values.nonAcRoomPrice?.toString() || "0");
     formData.append("userId", values.userId);
     formData.append("serviceName", values.serviceName);
     formData.append("description", values.description);
@@ -209,6 +232,72 @@ const ResortServiceForm = () => {
                 className="text-red-500 text-sm mt-1"
               />
             </div>
+
+ {/* Room Type Checkboxes */}
+            {values.category === "Room" && (
+              <div className={styles.fullWidth}>
+                <label className={styles.label}>Room Types</label>
+                <div className={styles.optionGroup}>
+                  {["AC Room", "Non-AC Room"].map((roomType) => (
+                    <label key={roomType} className={styles.optionLabel}>
+                      <Field
+                        type="checkbox"
+                        name="roomTypes"
+                        value={roomType}
+                        className="form-checkbox text-blue-600"
+                      />
+                      <span>{roomType}</span>
+                    </label>
+                  ))}
+                </div>
+                <ErrorMessage
+                  name="roomTypes"
+                  component="div"
+                  className={styles.error}
+                />
+              </div>
+            )}
+            {/* AC Room Price */}
+            {values.category === "Room" &&
+              values.roomTypes.includes("AC Room") && (
+                <div>
+                  <label className={styles.label}>AC Room Price</label>
+                  <Field
+                    name="acRoomPrice"
+                    type="number"
+                    className={styles.input}
+                  />
+                  <ErrorMessage
+                    name="acRoomPrice"
+                    component="div"
+                    className={styles.error}
+                  />
+                </div>
+              )}
+
+            {/* Non-AC Room Price */}
+            {values.category === "Room" &&
+              values.roomTypes.includes("Non-AC Room") && (
+                <div>
+                  <label className={styles.label}>Non-AC Room Price</label>
+                  <Field
+                    name="nonAcRoomPrice"
+                    type="number"
+                    className={styles.input}
+                  />
+                  <ErrorMessage
+                    name="nonAcRoomPrice"
+                    component="div"
+                    className={styles.error}
+                  />
+                </div>
+              )}
+
+
+
+
+
+
             {/* Service Name & Description */}
             <div className={styles.fieldWrapper}>
               <label className={styles.label}>Service Name</label>

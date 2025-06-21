@@ -49,25 +49,7 @@ const PathlogyServiceForm = () => {
   const router = useRouter();
   const [action, setAction] = useState<"save" | "save_new">("save");
 
-  // Fetch user address via geolocation
-  useEffect(() => {
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      const { latitude, longitude } = pos.coords;
-      const res = await fetch(
-        `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
-      );
-      const data = await res.json();
-      setGeo({
-        lat: String(latitude),
-        lon: String(longitude),
-        city: data.address.city || "",
-        state: data.address.state || "",
-        pincode: data.address.postcode || "",
-        address: data.display_name || "",
-        landmark: data.address.suburb || "",
-      });
-    });
-  }, []);
+
 
   // Initial form values
   const initialValues = {
@@ -77,8 +59,7 @@ const PathlogyServiceForm = () => {
     reports: [] as string[],
     serviceName: "",
     description: "",
-    fee: "",
-    estimatedPrice: "",
+    onlineServicePrice: "",
     homeServicePrice: "",
     courierFee: "",
     personFee: "",
@@ -105,7 +86,7 @@ const PathlogyServiceForm = () => {
     reports: Yup.array().min(1, "Select at least one report type"),
     serviceName: Yup.string().required("Service name required"),
     description: Yup.string().required("Description required"),
-    fee: Yup.number().required("Fee required").min(0),
+   onlineServicePrice: Yup.number(),
     estimatedPrice: Yup.string(),
     courierFee: Yup.number().when("reports", {
       is: (r: string[]) => r.includes("courier"),
@@ -155,8 +136,7 @@ const PathlogyServiceForm = () => {
       "category",
       "serviceName",
       "description",
-      "fee",
-      "estimatedPrice",
+      "onlineServicePrice",
       "address",
       "userId",
     ].forEach((key) => {
@@ -292,34 +272,19 @@ const PathlogyServiceForm = () => {
               </div>
             )}
 
-            {/* Fee */}
+            {/* online service Fee */}
+        
             <div>
               <label className="block text-sm font-semibold text-gray-700">
-                Fee (Rs)
+                online Service Price (Rs)
               </label>
               <Field
-                name="fee"
+                name="onlineServicePrice"
                 type="number"
                 className="w-full border px-3 py-2 rounded focus:ring focus:ring-blue-300"
               />
               <ErrorMessage
-                name="fee"
-                component="div"
-                className="text-red-500 text-sm mt-1"
-              />
-            </div>
-
-            {/* Estimated Price */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-700">
-                Estimated Price
-              </label>
-              <Field
-                name="estimatedPrice"
-                className="w-full border px-3 py-2 rounded focus:ring focus:ring-blue-300"
-              />
-              <ErrorMessage
-                name="estimatedPrice"
+                name="onlineServicePrice"
                 component="div"
                 className="text-red-500 text-sm mt-1"
               />

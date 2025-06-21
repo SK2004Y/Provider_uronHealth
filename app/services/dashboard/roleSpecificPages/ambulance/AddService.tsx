@@ -25,9 +25,6 @@ const customStyles = {
   },
 };
 
-
-
-
 const initialValues = {
   type: "",
   subType: "",
