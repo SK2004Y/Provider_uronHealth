@@ -56,16 +56,6 @@ export const profileApi = apiSlice.injectEndpoints({
           credentials: "include" as const,
         };
       },
-      providesTags: (result) =>
-        result
-          ? [
-              ...result.map((svc: any) => ({
-                type: "Service" as const,
-                id: svc._id,
-              })),
-              { type: "Service", id: "LIST" },
-            ]
-          : [{ type: "Service", id: "LIST" }],
     }),
 
     updateSingleService: builder.mutation<
@@ -96,6 +86,69 @@ export const profileApi = apiSlice.injectEndpoints({
         `dashboard/view/${serviceType}/${serviceId}`,
       providesTags: (result, error, { serviceId }) => [
         { type: "Service", id: serviceId },
+      ],
+    }),
+
+    deleteServiceTypeAndId: builder.mutation<
+      { message: string }, // ✅ Response type
+      { serviceId: string; serviceType: string } // ✅ Argument type
+    >({
+      query: ({ serviceId, serviceType }) => ({
+        url: `dashboard/delete/${serviceType}/${serviceId}`,
+        method: "DELETE",
+        credentials: "include",
+      }),
+      invalidatesTags: (result, error, { serviceId }) => [
+        { type: "Service", id: serviceId },
+        { type: "Service", id: "LIST" },
+      ],
+    }),
+
+    toggleServiceField: builder.mutation<
+      {
+        success: boolean;
+        message: string;
+        serviceId: string;
+        [key: string]: any;
+      },
+      {
+        serviceId: string;
+        serviceType: string;
+        field: "isAvailable" | "lead";
+      }
+    >({
+      query: ({ serviceId, serviceType, field }) => ({
+        url: `dashboard/toggle/${serviceType}/${serviceId}/${field}`,
+        method: "PUT",
+      }),
+
+      // Optimistic UI update
+      async onQueryStarted(
+        { serviceId, serviceType, field },
+        { dispatch, queryFulfilled }
+      ) {
+        const patchResult = dispatch(
+          profileApi.util.updateQueryData(
+            "getSingleServiceByIdandType", // this must match your actual query name
+            { serviceId, serviceType },
+            (draft) => {
+              if (draft?.service) {
+                draft.service[field] = !draft.service[field]; // toggle value manually
+              }
+            }
+          )
+        );
+
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo(); // rollback on failure
+        }
+      },
+
+      invalidatesTags: (result, error, { serviceId }) => [
+        { type: "Service", id: serviceId },
+        { type: "Service", id: "LIST" },
       ],
     }),
 
@@ -138,7 +191,9 @@ export const profileApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const {useFetchAllservicesQuery,useGetSingleServiceByIdandTypeQuery,useUpdateSingleServiceMutation,useGetAllServicesQueryQuery} =profileApi
+export const {useFetchAllservicesQuery,useGetSingleServiceByIdandTypeQuery,useUpdateSingleServiceMutation,useGetAllServicesQueryQuery,useDeleteServiceTypeAndIdMutation,
+  useToggleServiceFieldMutation,
+} =profileApi
 
 
 

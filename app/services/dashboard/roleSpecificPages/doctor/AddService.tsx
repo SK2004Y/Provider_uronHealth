@@ -46,27 +46,7 @@ const DoctorAddServiceForm = () => {
     landmark: "",
   });
 
-  // Fetch user's current location using Geolocation API on component mount
-  useEffect(() => {
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      const { latitude, longitude } = pos.coords;
-      const response = await fetch(
-        `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
-      );
-      const data = await response.json();
 
-      // Fill geo fields with API data
-      setGeo({
-        lat: latitude.toString(),
-        lon: longitude.toString(),
-        city: data.address.city || "",
-        state: data.address.state || "",
-        pincode: data.address.postcode || "",
-        address: data.display_name || "",
-        landmark: data.address.suburb || "",
-      });
-    });
-  }, []);
 
   // Formik setup for form state and validation
   const formik = useFormik({

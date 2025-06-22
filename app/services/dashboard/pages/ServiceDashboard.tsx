@@ -47,39 +47,37 @@ import AllServices from "./component/AllServices";
 
 
 
-  const hospitalMenu = [
+  const dashboardMenu = [
     { name: "DashboardKpi", icon: <FaTachometerAlt />, label: "Dashboard" },
-    { name: "Notifications", icon: <FaBell />, label: "Notifications" },
+    { name: "Notifications", icon: <FaBell />, label: "Notifications icons " },
     { name: "Payment", icon: <BsCashStack />, label: "Payment Details" },
-    { name: "AllService", icon: <FaPlus />, label: "Add Service" },
-    { name: "Suggestion", icon: <FaCog />, label: "Suggestion" },
-    { name: "Settings", icon: <FaCog />, label: "Settings" },
+    { name: "AddService", icon: <FaPlus />, label: "Services" },
     { name: "Logout", icon: <FaSignOutAlt />, label: "Logout" },
   ];
 
-const radiologyMenu = [
-  { name: "DashboardKpi", label: "Dashboard KPI" },
-  { name: "Notifications", label: "Notifications" },
-  { name: "Payment", label: "Payment Details" },
-  { name: "AddService", icon: <FaPlus />, label: "Services" },
-];
+
+
+
+
 
 const ServiceDashboard = () => {
-  const user = useSelector((state: store) => state.auth.user);
+  // const user = useSelector((state: store) => state.auth.user);
   const [activePage, setActivePage] = useState("DashboardKpi");
 
-  const getMenuByRole = (role: string) => {
-    switch (role) {
-      case "doctor":
-        return doctorMenu;
-      case "radiology":
-        return radiologyMenu;
-        case "hospital":
-            return hospitalMenu;
-      default:
-        return [];
-    }
-  };
+  // const getMenuByRole = (role: string) => {
+  //   switch (role) {
+  //     case "doctor":
+  //       return doctorMenu;
+  //     case "radiology":
+  //       return radiologyMenu;
+  //       case "hospital":
+  //           return hospitalMenu;
+  //     default:
+  //       return [];
+  //   }
+  // };
+
+  
 
   const renderPage = () => {
     switch (activePage) {
@@ -98,7 +96,7 @@ const ServiceDashboard = () => {
     }
   };
 
-  const menu = getMenuByRole(user.role);
+  const menu = dashboardMenu;
 
   return (
     <DashboardLayout
@@ -107,7 +105,7 @@ const ServiceDashboard = () => {
           menu={menu}
           activePage={activePage}
           setActivePage={setActivePage}
-          userName={user.name}
+          userName={""}
         />
       }
     >

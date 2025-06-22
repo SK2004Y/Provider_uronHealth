@@ -1,29 +1,23 @@
-
-
-
-
-
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  useGetAllDoctorServicesQuery,
-  useDeleteDoctorServiceMutation,
-  
-} from "../../../../../redux/features/services/dprofile/ServiceApi";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Pencil, Trash2, Eye } from "lucide-react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import AddService from "./AddService"
+import AddService from "./AddService";
 import { ArrowLeft } from "lucide-react";
 import { SlidersHorizontal } from "lucide-react";
 import { store } from "@/redux/store";
 import { useSelector } from "react-redux";
-import { useGetAllServicesQueryQuery } from "@/redux/features/services/dashboard/serviceApi";
+import {
+  useGetAllServicesQueryQuery,
+  useDeleteServiceTypeAndIdMutation,
+} from "@/redux/features/services/dashboard/serviceApi";
 
-import Loader from "../../../../component/Loader/Loader"
+import Loader from "../../../../component/Loader/Loader";
 // Simple AddService component placeholder
 const AddServices = ({ onCancel }: { onCancel: () => void }) => {
   // Here add your form logic for adding a new service
@@ -35,7 +29,6 @@ const AddServices = ({ onCancel }: { onCancel: () => void }) => {
         className="flex items-center gap-2"
       >
         <ArrowLeft className="w-4 h-4" />
-        
       </Button>
       {/* Your add service form elements here */}
       <AddService
@@ -46,7 +39,6 @@ const AddServices = ({ onCancel }: { onCancel: () => void }) => {
     </div>
   );
 };
-
 
 const ServicesPage = () => {
   const router = useRouter();
@@ -63,9 +55,8 @@ const ServicesPage = () => {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const user = useSelector((state: store) => state.auth.user);
 
-
-  const userId=user?._id;
-  const serviceType=user?.role;
+  const userId = user?._id;
+  const serviceType = user?.role;
 
   console.log(`userid ${userId} and role Is ${serviceType}`);
   // Fetch services with page, search, and sort parameters
@@ -86,16 +77,22 @@ const ServicesPage = () => {
       }
     );
 
-  console.log(`isError and data ${isError.message} and data is ${data} `,isError,data);
+  const [deleteServiceTypeAndId] = useDeleteServiceTypeAndIdMutation();
+
+ 
+  console.log(
+    `isError and data ${isError.message} and data is ${data} `,
+    isError,
+    data
+  );
 
 
-  const [deleteService] = useDeleteDoctorServiceMutation();
 
   // Handle delete with confirmation and refetch
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (serviceId:string) => {
     if (confirm("Are you sure you want to delete this service?")) {
       try {
-        await deleteService(id).unwrap();
+        await deleteServiceTypeAndId({ serviceType, serviceId }).unwrap();
         toast.success("Deleted Successfully");
         refetch(); // Refresh list
       } catch (error) {
@@ -127,7 +124,12 @@ const ServicesPage = () => {
     setPage(1); // Reset page when sorting
   };
 
-  if (isLoading) return <p className="text-center"><Loader/></p>;
+  if (isLoading)
+    return (
+      <p className="text-center">
+        <Loader />
+      </p>
+    );
 
   return (
     <div className="max-w-6xl mx-auto p-6">
@@ -140,7 +142,7 @@ const ServicesPage = () => {
             <h1 className="text-3xl font-bold">All Services</h1>
             <Button onClick={handleAddNewClick}>Add New Service</Button>
           </div>
-        {/* search and sort by  */}
+          {/* search and sort by  */}
           {/* // Toggle button (visible only on mobile) */}
           <div className="md:hidden mb-4">
             <button
@@ -202,12 +204,16 @@ const ServicesPage = () => {
                       <p className="text-gray-500">{service.description}</p>
                     </div>
                     <div className="flex gap-3">
-                      <Link href={`/services/view/${service.serviceType}/${service._id}`}>
+                      <Link
+                        href={`/services/view/${service.serviceType}/${service._id}`}
+                      >
                         <Button variant="ghost" size="icon">
                           <Eye className="w-5 h-5" />
                         </Button>
                       </Link>
-                      <Link href={`/services/view/update/${service.serviceType}/${service._id}`}>
+                      <Link
+                        href={`/services/view/update/${service.serviceType}/${service._id}`}
+                      >
                         <Button variant="ghost" size="icon">
                           <Pencil className="w-5 h-5 cursor-pointer" />
                         </Button>
@@ -371,5 +377,3 @@ const ServicesPage = () => {
 };
 
 export default ServicesPage;
-
-
