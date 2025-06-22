@@ -32,6 +32,73 @@ export const profileApi = apiSlice.injectEndpoints({
       transformResponse: (response: { services: any[] }) => response.services,
     }),
 
+    getAllServicesQuery: builder.query({
+      query: ({
+        page = 1,
+        search = "",
+        sortBy = "",
+        order = "asc",
+        userId = "",
+        serviceType = "",
+      }) => {
+        const params = new URLSearchParams({
+          userId,
+          serviceType,
+          page: page.toString(),
+          search,
+          sortBy,
+          order,
+        });
+
+        return {
+          url: `dashboard/allServices?${params.toString()}`,
+          method: "GET",
+          credentials: "include" as const,
+        };
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map((svc: any) => ({
+                type: "Service" as const,
+                id: svc._id,
+              })),
+              { type: "Service", id: "LIST" },
+            ]
+          : [{ type: "Service", id: "LIST" }],
+    }),
+
+    updateSingleService: builder.mutation<
+      any, // response type
+      {
+        serviceId: string;
+        serviceType: string;
+        body: any;
+      }
+    >({
+      query: ({ serviceId, serviceType, body }) => ({
+        url: `dashboard/update/${serviceType}/${serviceId}`,
+        method: "PUT",
+        body,
+      }),
+      invalidatesTags: (result, error, { serviceId }) => [
+        { type: "Service", id: serviceId },
+        { type: "Service", id: "LIST" },
+      ],
+    }),
+
+    // ✅ Get single service (example for tagging)
+    getSingleServiceByIdandType: builder.query<
+      any,
+      { serviceId: string; serviceType: string }
+    >({
+      query: ({ serviceId, serviceType }) =>
+        `dashboard/view/${serviceType}/${serviceId}`,
+      providesTags: (result, error, { serviceId }) => [
+        { type: "Service", id: serviceId },
+      ],
+    }),
+
     // createProfessionalService: builder.mutation({
     //   query: (formData) => ({
     //     url: "clinic/create-service-professional",
@@ -71,7 +138,7 @@ export const profileApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const {useFetchAllservicesQuery} =profileApi
+export const {useFetchAllservicesQuery,useGetSingleServiceByIdandTypeQuery,useUpdateSingleServiceMutation,useGetAllServicesQueryQuery} =profileApi
 
 
 

@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react";
 import {
   useGetAllDoctorServicesQuery,
   useDeleteDoctorServiceMutation,
+  
 } from "../../../../../redux/features/services/dprofile/ServiceApi";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,7 @@ import { ArrowLeft } from "lucide-react";
 import { SlidersHorizontal } from "lucide-react";
 import { store } from "@/redux/store";
 import { useSelector } from "react-redux";
-import { useFetchAllservicesQuery } from "@/redux/features/services/dashboard/serviceApi";
+import { useGetAllServicesQueryQuery } from "@/redux/features/services/dashboard/serviceApi";
 
 import Loader from "../../../../component/Loader/Loader"
 // Simple AddService component placeholder
@@ -70,7 +71,7 @@ const ServicesPage = () => {
   // Fetch services with page, search, and sort parameters
   // Adjust your API hook to accept these params if not already
   const { data, isError, isLoading, isFetching, refetch } =
-    useFetchAllservicesQuery(
+    useGetAllServicesQueryQuery(
       {
         userId,
         serviceType,
@@ -201,12 +202,12 @@ const ServicesPage = () => {
                       <p className="text-gray-500">{service.description}</p>
                     </div>
                     <div className="flex gap-3">
-                      <Link href={`/services/component/AllServices/${service._id}`}>
+                      <Link href={`/services/view/${service.serviceType}/${service._id}`}>
                         <Button variant="ghost" size="icon">
                           <Eye className="w-5 h-5" />
                         </Button>
                       </Link>
-                      <Link href={`/services/component/AllServices/edit/${service._id}`}>
+                      <Link href={`/services/view/update/${service.serviceType}/${service._id}`}>
                         <Button variant="ghost" size="icon">
                           <Pencil className="w-5 h-5 cursor-pointer" />
                         </Button>
