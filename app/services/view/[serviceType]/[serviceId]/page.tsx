@@ -171,10 +171,11 @@ console.log(`error handle toogle`,err)
           <ul className="list-disc list-inside">
             {service.reports.map((r: any, i: number) => (
               <li key={i}>
-                {r.reportsname?.join(", ")} (Courier: ₹{r.courierfee}, Person: ₹
-                {r.persornfee})
+                {r.reportsname?.join(", ")} (Courier: ₹{service.courierfee}, Person: ₹
+                {service.persornfee})
               </li>
             ))}
+
           </ul>
         </div>
       )}
@@ -250,7 +251,7 @@ console.log(`error handle toogle`,err)
               Toggle to make the service available or unavailable.
             </p>
           </div>
-          
+
           <ToggleSwitch
             id="isAvailable"
             checked={!!isAvailable} // ✅ safer
