@@ -54,6 +54,7 @@ const EditServicePage = () => {
       <h1 className="text-2xl font-bold mb-6">Edit {serviceType} Service</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Universal Fields */}
+
         <input
           type="text"
           name="serviceName"

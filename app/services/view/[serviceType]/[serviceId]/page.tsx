@@ -169,13 +169,25 @@ console.log(`error handle toogle`,err)
         <div className="mt-4">
           <h4 className="font-semibold">🧾 Reports:</h4>
           <ul className="list-disc list-inside">
-            {service.reports.map((r: any, i: number) => (
-              <li key={i}>
-                {r.reportsname?.join(", ")} (Courier: ₹{service.courierfee}, Person: ₹
-                {service.persornfee})
-              </li>
-            ))}
+            {service.reports.map((r: any, i: number) => {
+              const names = r.reportsname?.join(", ");
+              const isFree =
+                r.reportsname?.includes("whatsapp") ||
+                r.reportsname?.includes("center");
 
+              return (
+                <li key={i}>
+                  {names}
+                  {!isFree && (
+                    <>
+                      {" "}
+                      (Courier: ₹{service.courierFee}, Person: ₹
+                      {service.personFee})
+                    </>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

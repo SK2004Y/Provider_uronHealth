@@ -16,22 +16,7 @@ export const profileApi = apiSlice.injectEndpoints({
       }),
     }),
 
-    // getGyms: builder.query<any[], void>({
-    //   query: () => "/Allgyms",
-    // }),
-
-    // // Fetch a single doctor by ID
-    // getGymById: builder.query<any, string>({
-    //   query: (id) => `/single/${id}`,
-    // }),
-
-    // deleteDoctors: builder.mutation({
-    //   query: (id) => ({
-    //     url: `delete/${id}`,
-    //     method: "DELETE",
-    //     body: { id },
-    //   }),
-    // }),
+  
   }),
 });
 

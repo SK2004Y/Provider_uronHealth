@@ -41,22 +41,7 @@ export const profileApi = apiSlice.injectEndpoints({
       }),
     }),
 
-    // getDoctors: builder.query<any[], void>({
-    //   query: () => "/Alldoctors",
-    // }),
-
-    // // Fetch a single doctor by ID
-    // getDoctorById: builder.query<any, string>({
-    //   query: (id) => `/single/${id}`,
-    // }),
-
-    // deleteDoctor: builder.mutation({
-    //   query: (id) => ({
-    //     url: `delete/${id}`,
-    //     method: "DELETE",
-    //     body: { id },
-    //   }),
-    // }),
+  
   }),
 });
 
