@@ -22,7 +22,7 @@ type Props = {
 
 const Verification: FC<Props> = ({ setRoute, emailRef, passwordRef }) => {
   const router = useRouter();
-  const { token } = useSelector((state: any) => state.auth);
+  const { token } = useSelector((state: store) => state.auth);
 
   const [
     activation,
@@ -38,15 +38,16 @@ const Verification: FC<Props> = ({ setRoute, emailRef, passwordRef }) => {
 
   //update a onboarding state
   const dispatch = useDispatch();
-  const  {user}  = useSelector((state: store) => state.auth.user);
+  const  user  = useSelector((state: store) => state.auth?.user);
   console.log(`user_name `, user);
+ 
 
-  if (user) {
+  
     const { data, isLoading, isError, refetch } = useCheckProfileQuery(
       { userId: user?._id, role: user?.role },
       { skip: !user?._id || !user?.role }
     );
-  }
+ 
 
   useEffect(() => {
     inputRefs.current[0]?.focus(); // auto focus first box
