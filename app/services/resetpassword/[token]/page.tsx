@@ -11,6 +11,8 @@ export default function ResetPassword() {
   const params = useParams();
   const token = params?.token as string;
 
+
+
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -25,7 +27,7 @@ export default function ResetPassword() {
 
         {
           token,
-          password,
+          newPassword:password,
         }
       );
 
@@ -34,7 +36,7 @@ export default function ResetPassword() {
       });
 
       setTimeout(() => {
-        router.push("/login");
+        router.push("/services/auth/login");
       }, 3000);
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Reset failed");
