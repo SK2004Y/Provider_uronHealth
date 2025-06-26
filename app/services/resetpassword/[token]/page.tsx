@@ -21,8 +21,12 @@ export default function ResetPassword() {
 
     try {
       const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_SERVER_URI}/reset-set-password/${token}`,
-        { password }
+        `${process.env.NEXT_PUBLIC_SERVER_URI}/reset-set-password`,
+
+        {
+          token,
+          password,
+        }
       );
 
       toast.success(res.data.message || "Password reset successfully!", {

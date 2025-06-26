@@ -133,3 +133,5 @@ const Verification: FC<Props> = ({ setRoute }) => {
 };
 
 export default Verification;
+
+
