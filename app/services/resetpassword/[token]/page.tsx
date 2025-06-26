@@ -6,7 +6,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 export default function ResetPassword() {
-  const [password, setPassword] = useState("");
+  const [newPassword, setPassword] = useState("");
   const router = useRouter();
   const params = useParams();
   const token = params?.token as string;
@@ -16,7 +16,7 @@ export default function ResetPassword() {
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!password || password.length < 6) {
+    if (!newPassword || newPassword.length < 6) {
       toast.error("Password must be at least 6 characters.");
       return;
     }
@@ -27,7 +27,7 @@ export default function ResetPassword() {
 
         {
           token,
-          newPassword:password,
+          newPassword,
         }
       );
 
@@ -40,6 +40,7 @@ export default function ResetPassword() {
       }, 3000);
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Reset failed");
+      console.log(`error reset password `, err?.response?.data?.message);
     }
   };
 
@@ -53,7 +54,7 @@ export default function ResetPassword() {
           <input
             type="password"
             placeholder="Enter new password"
-            value={password}
+            value={newPassword}
             onChange={(e) => setPassword(e.target.value)}
             className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
