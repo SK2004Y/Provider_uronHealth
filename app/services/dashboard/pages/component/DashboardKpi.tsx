@@ -9,7 +9,7 @@ import { store } from "@/redux/store";
 import DiagnosisAddServiceForm from "../../roleSpecificPages/diagnosis/AddServices";
 // import AllService from "../../roleSpecificPages/doctor/AllService"
 import DoctorServiceStats from "../../roleSpecificPages/doctor/DashboardKpi";
-import DashboardKPI from "../../roleSpecificPages/dashboard/DashboardKpi";
+import DashboardKPI from "../../roleSpecificPages/dashboard/DashboardKPI";
 const AllDashboardKpi = () => {
   const user = useSelector((state: store) => state.auth.user);
 

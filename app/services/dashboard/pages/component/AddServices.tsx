@@ -32,7 +32,7 @@ const AddService = () => {
     case "doctor":
       return <><ServicesPage/> </>;
     case "hospital":
-      return <DiagnosisAddServiceForm/>;
+      return <HospitalServiceForm/>;
       case "clinic":
         return <ClinicServiceForm/>
       
