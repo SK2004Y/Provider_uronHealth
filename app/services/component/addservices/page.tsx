@@ -8,7 +8,9 @@ import { useSelector } from "react-redux";
 const AddService = () => {
   const user = useSelector((state: store) => state.auth.user);
 
-  switch (user.role) {
+  const role = user?.role||""
+
+  switch (role) {
     case "doctor":
       return (
         <>

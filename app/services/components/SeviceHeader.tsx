@@ -21,6 +21,7 @@ import { useRouter } from "next/navigation";
 import {resetOnboarding} from "@/redux/features/onboarding/onboardingSlice"
 import { resetAuth } from "@/redux/features/auth/authSlice";
 import { persistor } from "@/redux/store";
+
 type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -74,18 +75,18 @@ console.log(`user register data serviceheader `,user)
 
     
 
-    useEffect(() => {
-        if (!user && data) {
-            socialAuth({
-                emal: data?.user?.email,
-                name: data?.user?.name,
-                avatar: data.user?.image,
-            });
-        }
-        if (isSuccess) {
-            toast.success("Login Successfully");
-        }
-    }, [data, isSuccess, socialAuth, user]);
+    // useEffect(() => {
+    //     if (!user && data) {
+    //         socialAuth({
+    //             emal: data?.user?.email,
+    //             name: data?.user?.name,
+    //             avatar: data.user?.image,
+    //         });
+    //     }
+    //     if (isSuccess) {
+    //         toast.success("Login Successfully");
+    //     }
+    // }, [data, isSuccess, socialAuth, user]);
 
 
 
@@ -240,7 +241,6 @@ console.log(`user register data serviceheader `,user)
             </div>
           </div>
 
-
           {/* mobile sidebar */}
           {openSidebar && (
             <div
@@ -278,15 +278,17 @@ console.log(`user register data serviceheader `,user)
               component={Login}
             />
           )}
-          {route === "Sign-up" && open && (
-            <CustomModel
-              open={open}
-              setOpen={setOpen}
-              setRoute={setRoute}
-              activeItem={activeItem}
-              component={SignUp}
-            />
-          )}
+          {route === "Sign-up" &&
+            open &&
+            // <CustomModel
+            //   open={open}
+            //   setOpen={setOpen}
+            //   setRoute={setRoute}
+            //   activeItem={activeItem}
+            //   component={SignUp}
+            // />
+            router.push("/services/selling/register")};
+
           {route === "Verification" && open && (
             <CustomModel
               open={open}

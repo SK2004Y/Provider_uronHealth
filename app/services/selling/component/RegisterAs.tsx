@@ -14,6 +14,7 @@ const roles = [
   "e_clinic",
   "wellness Tour Operator",
   "hospital",
+  "gym",
 ];
 
 const Page = () => {
@@ -27,7 +28,7 @@ const Page = () => {
     // Redirect with query param (e.g., /register?role=Doctor)
     router.push(`/services/selling/register/${encodeURIComponent(role)}`);
   };
-
+console.log(`roles before map`,roles);
   return (
     <div className="min-h-screen  py-10 px-4 ">
       <div className="container mx-auto">
@@ -43,6 +44,7 @@ const Page = () => {
               <h2 className="text-xl font-semibold">
                 {role.charAt(0).toUpperCase() + role.slice(1)}
               </h2>
+             
             </div>
           ))}
         </div>
