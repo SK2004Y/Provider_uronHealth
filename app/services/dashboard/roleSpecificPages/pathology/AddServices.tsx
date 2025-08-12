@@ -1,6 +1,3 @@
-
-
-
 "use client";
 
 import { Formik, Form, Field, ErrorMessage, FormikHelpers } from "formik";
@@ -367,7 +364,6 @@ const PathlogyServiceForm = () => {
                       );
                       return;
                     }
-
                     navigator.geolocation.getCurrentPosition(
                       async (pos) => {
                         const { latitude, longitude } = pos.coords;

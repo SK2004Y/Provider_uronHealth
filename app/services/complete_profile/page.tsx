@@ -1,91 +1,86 @@
-"use client";
 
-import React, { useEffect } from "react";
+
+
+//2nd 
+"use client";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { store } from "../../../redux/store";
-import { useCheckProfileQuery } from "../../../redux/features/services/dprofile/profileApi";
 import { useRouter } from "next/navigation";
-import DoctorProfile from "./component/DoctorProfile";
+
+// Import all profile components...
 import GymProfile from "./component/GymProfile";
 import DiagnosisProfile from "./component/DiagnosisProfile";
 import HospitalProfile from "./component/HospitalProfile";
 import RadiologyProfile from "./component/RadiologyProfile";
 import ResortProfile from "./component/ResortProfile";
 import PatientProfile from "./component/PatientProfile";
-import AmbulanceProfile from "./component/AmbulanceProfile";
 import MedicineShopProfile from "./component/MedicineProfile";
-// ... other imports
+import PathologyProfile from "../selling/component/complete_profile/component/PathologyProfile";
+import WellnessTourProfile from "../selling/component/complete_profile/component/WellNessTourProfile";
+import ClinicProfile from "../selling/component/complete_profile/component/ClinicProfile";
+import E_ClinicProfile from "../selling/component/complete_profile/component/E_ClinicProfile";
+import PractitionerProfile from "../selling/component/complete_profile/component/PractitionerProfile";
+import AmbulanceProfile from "../selling/component/complete_profile/component/AmbulanceProfile";
 
 const Page = () => {
   const user = useSelector((state: store) => state.auth.user);
   const router = useRouter();
 
+  const [role, setRole] = useState<string | null>(null);
 
-  //checking profile completed or not 
-  // const { data, isLoading, isError,  } = useCheckProfileQuery(
-  //   { userId: user?._id, role: user?.role },
-  //   { skip: !user?._id || !user?.role } // ✅ wait until user ID and role are present
-  // );
-// console.log(`data is `,data)
-  // useEffect(() => {
-  //   if (data?.profileCompleted) {
-  //     router.push("/services");
-  //   }
-  // }, [data,router]);
-
-  // if (isLoading) return <div>Loading...</div>;
-  // if (isError) return <div>Something went wrong...</div>;
-
-  const role=user?.role ||"";
-
-  console.log(`user is  error`, role);
-  console.log(user?.role,`user role check`);
-  
+  // ✅ Load role from localStorage only in browser
+  useEffect(() => {
+    const storedRole = localStorage.getItem("role");
+    setRole(storedRole);
+  }, []);
 
   const renderProfileComponent = () => {
     switch (role) {
-      case "doctor":
-        return <DoctorProfile />;
-      // ... add other role-based forms
       case "gym":
         return <GymProfile />;
-      
       case "ambulance":
-        return <AmbulanceProfile />;
-
+        return <AmbulanceProfile/>;
       case "pharmacy":
         return <MedicineShopProfile />;
-
-      case "diagnosis":
+      case "diagnostic":
         return <DiagnosisProfile />;
-
       case "hospital":
         return <HospitalProfile />;
+      case "clinic":
+        return <ClinicProfile />;
+      case "E_Clinic":
+        return <E_ClinicProfile />;
+      case "practitioner":
+        return <PractitionerProfile />;
       case "radiology":
         return <RadiologyProfile />;
+      case "pathology":
+        return <PathologyProfile />;
       case "resort":
         return <ResortProfile />;
+      case "wellnessCenter":
+        return <WellnessTourProfile />;
       case "patient":
         return (
           <>
             <h1>patient profile</h1>
-            <br /> <PatientProfile />
+            <br />
+            <PatientProfile />
           </>
         );
       default:
-        if(user?.role==="patient"){
+        if (user?.role === "patient") {
           router.push("/");
-        }
-        else{
+        } else {
           router.push("/services");
         }
-      
     }
   };
 
   return (
     <div className="min-h-screen px-4 py-8 bg-gray-50">
-      {renderProfileComponent()}
+      {role ? renderProfileComponent() : <p>Loading...</p>}
     </div>
   );
 };

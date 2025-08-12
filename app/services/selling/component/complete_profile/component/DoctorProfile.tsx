@@ -74,13 +74,13 @@ const dispatch=useDispatch();
     });
   }, []);
 
-  useEffect(() => {
-    if (isSuccess) {
-      
-      dispatch(setCurrentStep(3));
-      router.push("/services/selling/profile");
-    }
-  }, [isSuccess, router]);
+   useEffect(() => {
+     if (isSuccess) {
+       dispatch(setCurrentStep(3));
+       router.push("/services/selling/profile");
+     }
+   }, [isSuccess, router]);
+
 
   const initialValues = {
     userId: user?._id,
@@ -106,6 +106,7 @@ const dispatch=useDispatch();
     },
     avatar: null,
   };
+  
 
   const validationSchema = Yup.object().shape({
     userId: Yup.string(),

@@ -1,16 +1,16 @@
 "use client";
-import React, { FC, useEffect, useRef, useState } from "react";
+import React, { FC, Suspense, useEffect, useRef, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+
 import { styles } from "../../../../../app/styles/Style";
 import { useRegisterMutation } from "../../../../../redux/features/auth/authApi";
 import toast from "react-hot-toast";
-// import { useSearchParams } from "next/navigation";
+
 import { useParams } from "next/navigation";
-import Verification from "../component/Verification";
-import { useSelector } from "react-redux";
-import { store } from "../../../../../redux/store";
+const Verification = React.lazy(() => import("../component/Verification"));
+import { shallowEqual, useSelector } from "react-redux";
 import {useRouter} from "next/navigation"
 
 
@@ -39,11 +39,15 @@ const params = useParams();
 const router=useRouter();
 
 const role = params?.role as string;
-localStorage.setItem("role",role);
-  console.log(`Role from URL: ${role}`,role);
+useEffect(() => {
+  if (role) {
+    localStorage.setItem("role", role);
+  }
+}, [role]);
+
   const emailRef = useRef<string>("");
   const passwordRef = useRef<string>("");
-const step=useSelector((state)=>state.onboarding.currentStep);
+const step = useSelector((state) => state.onboarding.currentStep, shallowEqual);
   useEffect(() => {
     if (isSuccess) {
       toast.success(data?.message || "Registration successful");
@@ -54,6 +58,8 @@ const step=useSelector((state)=>state.onboarding.currentStep);
       toast.error(err.data.message);
     }
   }, [isSuccess, error, data?.message, setRoute]);
+
+
 
   const formik = useFormik({
     initialValues: { phone: "", email: "", password: "" },
@@ -163,8 +169,7 @@ const step=useSelector((state)=>state.onboarding.currentStep);
                 </div>
 
                 <button type="submit" className={styles.button}>
-                  {isLoading?"sending..otp":"Sign Up"}
-                  
+                  {isLoading ? "sending..otp" : "Sign Up"}
                 </button>
               </form>
 
@@ -174,28 +179,21 @@ const step=useSelector((state)=>state.onboarding.currentStep);
 
           {routes === "Verification" && (
             <>
-              <Verification
-                setRoute={setRoute}
-                emailRef={emailRef}
-                passwordRef={passwordRef}
-              />
+              <Suspense fallback={<div>Loading...</div>}>
+                <Verification
+                  setRoute={setRoute}
+                  emailRef={emailRef}
+                  passwordRef={passwordRef}
+                />
+              </Suspense>
             </>
           )}
         </>
       )}
 
-
-
-      {
-        step===2 &&(
-          router.push("/services/selling/component/complete_profile")
-        )
-      }
-      {
-        step===3 &&(
-          router.push("/services/selling/profile")
-        )
-      }
+      {step === 2 &&
+        router.push("/services/selling/component/complete_profile")}
+      {step === 3 && router.push("/services/selling/profile")}
     </>
   );
 };

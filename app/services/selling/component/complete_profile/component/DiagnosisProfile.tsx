@@ -8,7 +8,8 @@ import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { store } from "@/redux/store";
-import Select from "react-select";
+import { useDispatch } from "react-redux";
+import { setCurrentStep } from "@/redux/features/onboarding/onboardingSlice";
 
 import { useCreateDiagnosisMutation } from "@/redux/features/services/diagnosis/profileApi";
 
@@ -38,6 +39,7 @@ const DiagnosisProfile = () => {
   const [createDiagnosis,{isLoading,isSuccess}]=useCreateDiagnosisMutation();
   const user = useSelector((state: store) => state.auth.user);
   const router = useRouter();
+const dispatch = useDispatch();
 
   const [geo, setGeo] = useState({
     lat: "",
@@ -68,9 +70,13 @@ const DiagnosisProfile = () => {
     });
   }, []);
 
-  useEffect(() => {
-    if (isSuccess) router.push("/services");
-  }, [isSuccess, router]);
+   useEffect(() => {
+     if (isSuccess) {
+        dispatch(setCurrentStep(3));
+     router.push("/services/selling/profile");
+     }
+   }, [isSuccess, router]);
+ 
 
   const initialValues = {
     userId: user?._id,

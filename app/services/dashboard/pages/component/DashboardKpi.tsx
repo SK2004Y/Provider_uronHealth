@@ -9,7 +9,7 @@ import { store } from "@/redux/store";
 import DiagnosisAddServiceForm from "../../roleSpecificPages/diagnosis/AddServices";
 // import AllService from "../../roleSpecificPages/doctor/AllService"
 import DoctorServiceStats from "../../roleSpecificPages/doctor/DashboardKpi";
-
+import DashboardKPI from "../../roleSpecificPages/dashboard/DashboardKpi";
 const AllDashboardKpi = () => {
   const user = useSelector((state: store) => state.auth.user);
 
@@ -24,7 +24,12 @@ const AllDashboardKpi = () => {
     case "hospital":
       return <DoctorServiceStats />;
     default:
-      return <p>No notifications available for your role.</p>;
+      return (
+        <>
+          <p>No notifications available for your role.</p>
+      <DashboardKPI/>
+        </>
+      );
   }
 };
 

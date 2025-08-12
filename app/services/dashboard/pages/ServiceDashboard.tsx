@@ -23,10 +23,14 @@ import dynamic from "next/dynamic";
 import DashboardLayout from "./../layout/DashboardLayout";
 
 // Dynamically import NotificationIcon to disable SSR (avoids hydration mismatch)
-const NotificationIcon = dynamic(
-  () => import("../../../context/Notification").then((mod) => mod.NotificationIcon),
-  { ssr: false }
-);
+// const NotificationIcon = dynamic(
+//   () => import("../../../context/Notification").then((mod) => mod.NotificationIcon),
+//   { ssr: false }
+// );
+
+
+import { NotificationIcon } from "@/app/context/Notification";
+
 // Page Components
 import DashboardKpi from "./component/DashboardKpi";
 // import Notifications from "./component/Notifications";

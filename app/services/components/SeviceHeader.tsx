@@ -300,8 +300,8 @@ console.log(`user register data serviceheader `,user)
           )}
         </div>
       </div>
-    );
-};
+    )
+}
 
 export default Header;
 
