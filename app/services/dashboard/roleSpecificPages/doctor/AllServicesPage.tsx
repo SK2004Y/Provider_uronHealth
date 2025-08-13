@@ -174,7 +174,6 @@ const ServicesPage = () => {
             >
               <option value="serviceName">Sort by Name</option>
               <option value="createdAt">Sort by Date Created</option>
-              <option value="professional">Sort by Professional</option>
               <option value="month">Sort by Month</option>
               <option value="year">Sort by Year</option>
             </select>

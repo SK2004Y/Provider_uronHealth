@@ -133,7 +133,7 @@ console.log(`user register data serviceheader `,user)
               isScrolled ? "shadow-sm" : ""
             }`}
           >
-            <div className="w-[95%] 800px:w-[92%] m-auto py-2 h-full">
+            <div className="w-[95%] 800px:w-[92%]  py-2 h-full">
               <div className="w-full h-[80px] flex items-center justify-between p-3">
                 <div>
                   <Link
@@ -287,7 +287,7 @@ console.log(`user register data serviceheader `,user)
             //   activeItem={activeItem}
             //   component={SignUp}
             // />
-            router.push("/services/selling/register")};
+            router.push("/services/selling/register")}
 
           {route === "Verification" && open && (
             <CustomModel

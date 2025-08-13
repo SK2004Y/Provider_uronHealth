@@ -17,7 +17,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
  
     <>
       <div
-        className="flex flex-col sm:flex-row mx-auto mt-20"
+        className="flex flex-col sm:flex-row mx-auto container mt-20"
         style={{ height: "calc(100vh - 80px)" }} // full height minus header
       >
         <div className="flex-shrink-0 sm:block">{sidebar}</div>

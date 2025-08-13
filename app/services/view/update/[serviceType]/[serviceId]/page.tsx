@@ -16,10 +16,12 @@ const EditServicePage = () => {
     serviceType,
     serviceId,
   });
-  const [updateService, { isLoading: updating }] =
+  const [updateService, { isLoading: updating ,error}] =
     useUpdateSingleServiceMutation();
   const [form, setForm] = useState<any>({});
 
+
+  console.log(`updating service error ${error}`, error);
   useEffect(() => {
     if (data?.service) setForm(data.service);
   }, [data]);

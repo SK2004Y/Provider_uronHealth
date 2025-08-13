@@ -1,8 +1,5 @@
-"use client"
+"use client";
 //handles all addServices router like radiology,doctor,ambulance,patient
-
-
-
 
 import { useSelector } from "react-redux";
 import { store } from "@/redux/store";
@@ -16,11 +13,11 @@ import HospitalServiceForm from "../../roleSpecificPages/hospital/AddService";
 import PathlogyServiceForm from "../../roleSpecificPages/pathology/AddServices";
 
 import AmbulanceServiceForm from "../../roleSpecificPages/ambulance/AddService";
-import {  } from "../../roleSpecificPages/diagnosis/AddServices";
+import {} from "../../roleSpecificPages/diagnosis/AddServices";
 import RadiologyServiceForm from "../../roleSpecificPages/radiology/AddService";
 import ClinicServiceForm from "../../roleSpecificPages/clinic/ClinicAddService";
 import ProfessionalServiceForm from "../../roleSpecificPages/professional/AddService";
-import PharmacyServiceForm from "../../roleSpecificPages/pharmacy/AddService"
+import PharmacyServiceForm from "../../roleSpecificPages/pharmacy/AddService";
 import ResortServiceForm from "../../roleSpecificPages/resort/AddServices";
 import WellnessTourServiceForm from "../../roleSpecificPages/wellness/AddService";
 import E_ClinicServiceForm from "../../roleSpecificPages/E_Clinic/AddService";
@@ -30,35 +27,38 @@ const AddService = () => {
 
   switch (role) {
     case "doctor":
-      return <><ServicesPage/> </>;
+      return (
+        <>
+          <ServicesPage />{" "}
+        </>
+      );
     case "hospital":
-      return <HospitalServiceForm/>;
-      case "clinic":
-        return <ClinicServiceForm/>
-      
+      return <HospitalServiceForm />;
+    case "clinic":
+      return <ClinicServiceForm />;
+
     case "practitioner":
       return <ProfessionalServiceForm />;
 
     case "E_Clinic":
       return <E_ClinicServiceForm />;
     case "ambulance":
-      return <AmbulanceServiceForm/>
-    
-      case "radiology":
-        return <RadiologyServiceForm/>
+      return <AmbulanceServiceForm />;
 
-        case "pathology":
-          return <PathlogyServiceForm/>
-case "pharmacy":
-  return <PharmacyServiceForm/>
+    case "radiology":
+      return <RadiologyServiceForm />;
 
-  case "resort":
-    return <ResortServiceForm />;
+    case "pathology":
+      return <PathlogyServiceForm />;
+    case "pharmacy":
+      return <PharmacyServiceForm />;
+
+    case "resort":
+      return <ResortServiceForm />;
     case "wellnessCenter":
       return <WellnessTourServiceForm />;
-          case "diagnosis":
-            return <DiagnosisAddServiceForm/>
-           
+    case "diagnosis":
+      return <DiagnosisAddServiceForm />;
 
     default:
       return <p>No notifications available for your role.</p>;

@@ -24,18 +24,21 @@ const ServiceDetailsPage = () => {
   const [deleteServiceTypeAndId] = useDeleteServiceTypeAndIdMutation();
 
   // Handle delete with confirmation and refetch
-  const handleDelete = async (serviceId: string) => {
-    if (confirm("Are you sure you want to delete this service?")) {
-      try {
-        await deleteServiceTypeAndId({ serviceType, serviceId }).unwrap();
-        toast.success("Deleted Successfully");
-        refetch(); // Refresh list
-      } catch (error) {
-        toast.error("Failed to delete");
-      }
-    }
-  };
 
+
+
+    const handleDelete = async () => {
+      if (confirm("Are you sure you want to delete this service?")) {
+        try {
+          await deleteServiceTypeAndId({ serviceType, serviceId }).unwrap();
+          toast.success("Deleted Successfully");
+          refetch(); // Refresh list
+          router.back(); // Navigate back to the previous page
+        } catch (error) {
+          toast.error("Failed to delete");
+        }
+      }
+    };
   const handleToggle = async (
     field: "isAvailable" | "lead",
     value: boolean

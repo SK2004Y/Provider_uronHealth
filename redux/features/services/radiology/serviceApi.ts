@@ -16,7 +16,7 @@ export const profileApi = apiSlice.injectEndpoints({
 
     createPathologyService: builder.mutation({
       query: (formData) => ({
-        url: "radiology/create-service-pathology",
+        url: "pathology/create-service",
         method: "POST",
         body: formData,
         credentials: "include",
