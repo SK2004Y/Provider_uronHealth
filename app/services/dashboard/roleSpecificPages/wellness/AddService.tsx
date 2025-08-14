@@ -199,7 +199,7 @@ const  WellnessTourServiceForm= () => {
   return (
     <div className={styles.container}>
       <h2 className="text-2xl font-bold mb-6 text-center">
-        Add Resort Service
+        Add Wellness Tour Service
       </h2>
       <Formik
         initialValues={initialValues}

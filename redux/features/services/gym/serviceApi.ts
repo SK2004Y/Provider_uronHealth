@@ -4,10 +4,9 @@ import { apiSlice } from "../../api/apiSlice";
 
 export const profileApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-  
     createGymService: builder.mutation({
       query: (formData) => ({
-        url: "create-service",
+        url: "gym/create-service",
         method: "POST",
         body: formData,
         credentials: "include" as const,
@@ -15,7 +14,7 @@ export const profileApi = apiSlice.injectEndpoints({
       }),
     }),
 
-   
+    
   }),
 });
 

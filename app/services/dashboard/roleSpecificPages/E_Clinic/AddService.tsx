@@ -5,7 +5,7 @@ import * as Yup from "yup";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useCreateClinicServiceMutation } from "../../../../../redux/features/services/clinic/serviceApi";
+import { useCreateE_ClinicServiceMutation } from "../../../../../redux/features/services/clinic/serviceApi";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { store } from "@/redux/store";
@@ -42,7 +42,7 @@ const E_ClinicServiceForm = () => {
   const [images, setImages] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
 
-  const [createClinicService, { isLoading }] = useCreateClinicServiceMutation();
+  const [createE_ClinicService, { isLoading }] = useCreateE_ClinicServiceMutation();
   const user = useSelector((state: store) => state.auth.user);
   const router = useRouter();
   const [action, setAction] = useState<"save" | "save_new">("save");
@@ -180,7 +180,7 @@ const E_ClinicServiceForm = () => {
     }
 
     try {
-      const res = await createClinicService(formData).unwrap();
+      const res = await createE_ClinicService(formData).unwrap();
       console.log("Clinic service creation response:", res);
 
       toast.success("Service created successfully");
@@ -203,7 +203,7 @@ const E_ClinicServiceForm = () => {
   return (
     <div className={styles.container}>
       <h2 className="text-2xl font-bold text-gray-800 mb-4 text-center">
-        Add Clinic Service
+        Add E_Clinic Service
       </h2>
       <Formik
         initialValues={initialValues}

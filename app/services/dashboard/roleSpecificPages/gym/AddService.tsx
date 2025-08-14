@@ -6,14 +6,15 @@ import * as Yup from "yup";
 import { FaUpload, FaEdit } from "react-icons/fa";
 import { useSelector } from "react-redux";
 import {store} from "../../../../../redux/store"
-import { useCreateDoctorServiceMutation } from "@/redux/features/services/dprofile/ServiceApi";
+import { useCreateGymServiceMutation } from "@/redux/features/services/gym/ServiceApi";
 
-const DoctorAddServiceForm = () => {
+const GymAddServiceForm = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [editMode, setEditMode] = useState(true);
   const [discountAmount, setDiscountAmount] = useState<number | null>(null);
   const [showAddMore, setShowAddMore] = useState(true);
-const [createDoctorService, { isLoading, isError }] = useCreateDoctorServiceMutation();
+const [createGymService, { isLoading, isError }] =
+  useCreateGymServiceMutation();
 const user = useSelector((state: store) => state.auth.user);
 const formik = useFormik({
   initialValues: {
@@ -62,7 +63,7 @@ const formik = useFormik({
       formData.append("image", values.image);
     }
 
-    const res = await createDoctorService(formData).unwrap();
+    const res = await createGymService(formData).unwrap();
     console.log("response", res);
     alert("Service submitted successfully!");
     setEditMode(false);
@@ -281,7 +282,7 @@ const formik = useFormik({
   );
 };
 
-export default DoctorAddServiceForm;
+export default GymAddServiceForm;
 function createDoctorService(values: { userId: any; serviceName: string; description: string; fee: string; estimatedPrice: string; mode: string; duration: string; customDoctorType: string; availability: string; image: File | null; }) {
   throw new Error("Function not implemented.");
 }

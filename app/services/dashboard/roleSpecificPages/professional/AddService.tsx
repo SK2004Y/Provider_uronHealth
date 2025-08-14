@@ -183,7 +183,7 @@ const ProfessionalServiceForm = () => {
 
     try {
       const res = await createProfessionalService(formData).unwrap();
-      console.log("Clinic service creation response:", res);
+      console.log("service creation response:", res);
 
       toast.success("Service created successfully");
       if (action === "save_new") {

@@ -21,6 +21,7 @@ import PharmacyServiceForm from "../../roleSpecificPages/pharmacy/AddService";
 import ResortServiceForm from "../../roleSpecificPages/resort/AddServices";
 import WellnessTourServiceForm from "../../roleSpecificPages/wellness/AddService";
 import E_ClinicServiceForm from "../../roleSpecificPages/E_Clinic/AddService";
+import GymAddServiceForm from "../../roleSpecificPages/gym/AddService";
 const AddService = () => {
   const user = useSelector((state: store) => state.auth.user);
   const role = user?.role || localStorage.getItem("role");
@@ -40,7 +41,7 @@ const AddService = () => {
     case "practitioner":
       return <ProfessionalServiceForm />;
 
-    case "E_Clinic":
+    case "e_clinic":
       return <E_ClinicServiceForm />;
     case "ambulance":
       return <AmbulanceServiceForm />;
@@ -55,10 +56,13 @@ const AddService = () => {
 
     case "resort":
       return <ResortServiceForm />;
-    case "wellnessCenter":
+    case "wellness":
       return <WellnessTourServiceForm />;
     case "diagnosis":
       return <DiagnosisAddServiceForm />;
+
+      case "gym":
+        return <GymAddServiceForm/>
 
     default:
       return <p>No notifications available for your role.</p>;

@@ -14,6 +14,18 @@ export const profileApi = apiSlice.injectEndpoints({
       }),
     }),
 
+
+    //E_Clinic Service
+      createE_ClinicService: builder.mutation({
+      query: (formData) => ({
+        url: "clinic/create-service/E_Clinic",
+        method: "POST",
+        body: formData,
+        credentials: "include",
+        // formData:true,
+      }),
+    }),
+
     createProfessionalService: builder.mutation({
       query: (formData) => ({
         url: "clinic/create-service-professional",
@@ -38,7 +50,7 @@ export const profileApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const {useCreateClinicServiceMutation,useCreateProfessionalServiceMutation,useCreateHospitalServicesMutation} =profileApi
+export const {useCreateClinicServiceMutation,useCreateE_ClinicServiceMutation,useCreateProfessionalServiceMutation,useCreateHospitalServicesMutation} =profileApi
 
 
 

@@ -77,6 +77,8 @@ const ServicesPage = () => {
       }
     );
 
+    console.log(`All data is ${data}`, data);
+
   const [deleteServiceTypeAndId] = useDeleteServiceTypeAndIdMutation();
 
  
@@ -198,14 +200,17 @@ const ServicesPage = () => {
                   <div className="flex justify-between items-center">
                     <div>
                       <h2 className="text-xl font-semibold">
-                        {service.serviceName}
+                        {service.serviceName || service.medicineName||service.type}
                       </h2>
-                      <p className="text-gray-500">{service.description}</p>
+                      <p className="text-gray-500">{service.description||service.subType}</p>
                     </div>
                     <div className="flex gap-3">
                       <Link
                         href={`/services/view/${service.serviceType}/${service._id}`}
                       >
+                        {console.log(
+                          `in details page service.serviceType is ${service.serviceType} and service._id is ${service._id}`
+                        )}
                         <Button variant="ghost" size="icon">
                           <Eye className="w-5 h-5" />
                         </Button>

@@ -106,7 +106,7 @@ const PaymentDetails = () => {
                 ) : data?.services?.length ? (
                   data.services.map((service: any) => (
                     <TableRow key={service.id}>
-                      <TableCell>{service.serviceName}</TableCell>
+                      <TableCell>{service.serviceName||service.type}</TableCell>
                       <TableCell>{service.totalBooked}</TableCell>
                       <TableCell>
                         <Badge variant="warning">
