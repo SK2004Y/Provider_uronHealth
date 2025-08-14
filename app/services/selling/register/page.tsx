@@ -6,11 +6,11 @@ const roles = [
   { display: "Pharmacy", value: "pharmacy" },
   { display: "Practitioner", value: "practitioner" },
   { display: "Clinic", value: "clinic" },
-  { display: "E_Clinic", value: "E_Clinic" },
+  { display: "E_Clinic", value: "e_clinic" },
   { display: "Pathology", value: "pathology" },
   { display: "Radiology", value: "radiology" },
   { display: "Resort", value: "resort" },
-  { display: "Wellness Tour Operator", value: "wellnessCenter" }, // only this stored in localStorage
+  { display: "Wellness Tour Operator", value: "wellness" }, // only this stored in localStorage
   { display: "Hospital", value: "hospital" },
   { display: "Gym", value: "gym" },
   { display: "Diagnosis", value: "diagnosis" },

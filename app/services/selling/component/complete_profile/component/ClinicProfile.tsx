@@ -11,7 +11,7 @@ import { store } from "@/redux/store";
 
 import { setCurrentStep } from "@/redux/features/onboarding/onboardingSlice";
 import { useCreateClinicMutation } from "../../../../../../redux/features/services/hospital/profileApi";
-import { UseDispatch } from "react-redux";
+
 import { useDispatch } from "react-redux";
 
 // Reusable Form Field Component
@@ -49,24 +49,8 @@ const ClinicProfile = () => {
     landmark: "",
   });
 
-  useEffect(() => {
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      const { latitude, longitude } = pos.coords;
-      const response = await fetch(
-        `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
-      );
-      const data = await response.json();
-      setGeo({
-        lat: latitude.toString(),
-        lon: longitude.toString(),
-        city: data.address.city || "",
-        state: data.address.state || "",
-        pincode: data.address.postcode || "",
-        address: data.display_name || "",
-        landmark: data.address.suburb || "",
-      });
-    });
-  }, []);
+
+  
 
   useEffect(() => {
     if (isSuccess) {

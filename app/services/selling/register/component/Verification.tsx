@@ -26,7 +26,7 @@ const Verification: FC<Props> = ({ setRoute, emailRef, passwordRef }) => {
 
   const [
     activation,
-    { isSuccess: isActivationSucess, error: activationError },
+    { isSuccess: isActivationSucess, error: activationError,isLoading: isActivationLoading }
   ] = useActivationMutation();
   const [login, { isSuccess: isLoginSuccess, error: loginError }] =
     useLoginMutation();
@@ -185,9 +185,10 @@ const Verification: FC<Props> = ({ setRoute, emailRef, passwordRef }) => {
       <div className="mt-6 flex justify-center">
         <button
           onClick={verificationHandler}
+          disabled={isActivationLoading}
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition mb-10"
         >
-          Verify OTP
+          {isActivationLoading ? "Verify....." : "Verify OTP"}
         </button>
       </div>
 

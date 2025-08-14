@@ -48,7 +48,7 @@ const step=useSelector((state) => state.onboarding.currentStep);
         return <HospitalProfile />;
       case "clinic":
         return <ClinicProfile />;
-      case "E_Clinic":
+      case "e_clinic":
         return <E_ClinicProfile />;
       case "practitioner":
         return <PractitionerProfile />;
@@ -58,7 +58,7 @@ const step=useSelector((state) => state.onboarding.currentStep);
         return <PathologyProfile />;
       case "resort":
         return <ResortProfile />;
-      case "wellnessCenter":
+      case "wellness":
         return <WellnessTourProfile />;
       case "patient":
         return (

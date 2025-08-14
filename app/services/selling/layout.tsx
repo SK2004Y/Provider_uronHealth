@@ -214,7 +214,7 @@ const Content: FC<{ children: React.ReactNode }> = ({ children }) => {
       />
       <OnboardingHeader currentStep={currentSteps} />
       {children}
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 };

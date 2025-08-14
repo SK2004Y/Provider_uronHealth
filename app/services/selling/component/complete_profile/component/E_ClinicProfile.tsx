@@ -8,11 +8,11 @@ import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { store } from "@/redux/store";
-import { resetOnboarding,setCurrentStep } from "@/redux/features/onboarding/onboardingSlice";
 
-import { useDispatch } from "react-redux";
+import { setCurrentStep } from "@/redux/features/onboarding/onboardingSlice";
 import { useCreateE_ClinicMutation } from "../../../../../../redux/features/services/hospital/profileApi";
 
+import { useDispatch } from "react-redux";
 
 // Reusable Form Field Component
 export const FormField = ({ label, name, type = "text" }: any) => (
@@ -31,17 +31,14 @@ export const FormField = ({ label, name, type = "text" }: any) => (
   </div>
 );
 
-
-
 const E_ClinicProfile = () => {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   // const [createDoctor, { isLoading, isSuccess }] = useCreateDoctorMutation();
-
-  const [createE_Clinic, { isLoading, isSuccess }] =
-    useCreateE_ClinicMutation();
+  const dispatch = useDispatch();
+  const [createE_Clinic, { isLoading, isSuccess }] = useCreateE_ClinicMutation();
   const user = useSelector((state: store) => state.auth.user);
   const router = useRouter();
-const dispatch = useDispatch();
+
   const [geo, setGeo] = useState({
     lat: "",
     lon: "",
@@ -53,28 +50,9 @@ const dispatch = useDispatch();
   });
 
   useEffect(() => {
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      const { latitude, longitude } = pos.coords;
-      const response = await fetch(
-        `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
-      );
-      const data = await response.json();
-      setGeo({
-        lat: latitude.toString(),
-        lon: longitude.toString(),
-        city: data.address.city || "",
-        state: data.address.state || "",
-        pincode: data.address.postcode || "",
-        address: data.display_name || "",
-        landmark: data.address.suburb || "",
-      });
-    });
-  }, []);
-
-  useEffect(() => {
     if (isSuccess) {
-       dispatch(setCurrentStep(3));
-    router.push("/services/selling/profile");
+      dispatch(setCurrentStep(3));
+      router.push("/services/selling/profile");
     }
   }, [isSuccess, router]);
 
@@ -325,11 +303,3 @@ const dispatch = useDispatch();
 };
 
 export default E_ClinicProfile;
-
-
-
-
-
-
-
-
