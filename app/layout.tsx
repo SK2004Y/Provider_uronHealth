@@ -80,7 +80,8 @@ function LayoutWithUserCheck({ children }: { children: React.ReactNode }) {
         route={route}
       />
       {children}
-      {!isLoading && <Footer />}
+      
+      <Footer />
     </>
   );
 }
