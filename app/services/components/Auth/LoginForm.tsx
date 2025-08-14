@@ -38,7 +38,7 @@ const Login: FC<Props> = ({ setRoute, setOpen }) => {
   const user = useSelector((state: store) => state.auth.user);
   const [show, setShow] = useState(false);
   const [showForgot, setShowForgot] = useState(false);
-  const [login] = useLoginMutation();
+  const [login,{isLoading}] = useLoginMutation();
 
   const { data, refetch } = useCheckProfileQuery(
     { userId: user?._id, role: user?.role },
@@ -167,7 +167,14 @@ const Login: FC<Props> = ({ setRoute, setOpen }) => {
 
           {/* Submit */}
           <div className="w-full mt-5">
-            <input type="submit" value="Login" className={`${styles.button}`} />
+            <input
+              type="submit"
+              value={isLoading ? "Logging in..." : "Login"}
+              className={`${styles.button} ${
+                isLoading ? "opacity-50 cursor-not-allowed" : ""
+              }`}
+              disabled={isLoading}
+            />
           </div>
 
           {/* Divider */}
