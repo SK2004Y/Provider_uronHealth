@@ -6,7 +6,7 @@ import * as Yup from "yup";
 import { FaUpload, FaEdit } from "react-icons/fa";
 import { useSelector } from "react-redux";
 import {store} from "../../../../../redux/store"
-import { useCreateGymServiceMutation } from "@/redux/features/services/gym/ServiceApi";
+import { useCreateGymServiceMutation } from "../../../../../redux/features/services/gym/serviceApi";
 
 const GymAddServiceForm = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
