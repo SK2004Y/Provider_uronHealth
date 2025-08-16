@@ -32,7 +32,7 @@ const Page = () => {
   // ✅ Load role from localStorage only in browser
   useEffect(() => {
     const storedRole = localStorage.getItem("role");
-    setRole(storedRole);
+    setRole(storedRole||user?.role );
   }, []);
 
   const renderProfileComponent = () => {

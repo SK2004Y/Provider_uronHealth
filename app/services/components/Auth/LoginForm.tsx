@@ -169,7 +169,7 @@ const Login: FC<Props> = ({ setRoute, setOpen }) => {
           <div className="w-full mt-5">
             <input
               type="submit"
-              value={isLoading ? "Logging in..." : "Login"}
+              value={isLoading ? "Login..." : "Login"}
               className={`${styles.button} ${
                 isLoading ? "opacity-50 cursor-not-allowed" : ""
               }`}

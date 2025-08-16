@@ -48,24 +48,7 @@ const dispatch = useDispatch();
     landmark: "",
   });
 
-  useEffect(() => {
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      const { latitude, longitude } = pos.coords;
-      const response = await fetch(
-        `https://geocode.maps.co/reverse?lat=${latitude}&lon=${longitude}`
-      );
-      const data = await response.json();
-      setGeo({
-        lat: latitude.toString(),
-        lon: longitude.toString(),
-        city: data.address.city || "",
-        state: data.address.state || "",
-        pincode: data.address.postcode || "",
-        address: data.display_name || "",
-        landmark: data.address.suburb || "",
-      });
-    });
-  }, []);
+  
 
    useEffect(() => {
      if (isSuccess) {
@@ -146,6 +129,7 @@ const dispatch = useDispatch();
   };
 
   const handleSubmit = async (values: any) => {
+
     const formData = new FormData();
     if (values.avatar) formData.append("avatar", values.avatar);
 
